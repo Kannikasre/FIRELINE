@@ -1,0 +1,23 @@
+[project]
+name = "fireline"
+version = "0.1.0"
+description = "Wildfire simulation and containment decision support (Ooty Hacks 2026, Mission 01)"
+requires-python = ">=3.11"
+dependencies = ["numpy", "scipy", "pyyaml", "pydantic"]
+
+[project.optional-dependencies]
+dev = ["pytest", "hypothesis", "ruff", "mypy", "types-PyYAML"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100

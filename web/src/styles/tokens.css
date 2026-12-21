@@ -1,0 +1,38 @@
+/* Design tokens. One neutral cool-grey scale, one blue accent, semantic colours for meaning only. */
+:root {
+  --n-1: #fbfbfc; --n-2: #f4f5f7; --n-3: #eceef1; --n-4: #e2e5e9; --n-5: #d6dade; --n-6: #c7ccd2;
+  --n-7: #b3b9c1; --n-8: #98a0aa; --n-9: #6f7782; --n-10: #565e69; --n-11: #3a414b; --n-12: #1a1f26;
+  --accent: #1d4ed8; --accent-hover: #1a43b8; --accent-solid: #1d4ed8; --on-accent: #ffffff;
+  --accent-soft: #e6ecfb;
+  --success: #17723f; --warning: #8f5200; --critical: #b42318;
+  --success-soft: #e3f4ea; --warning-soft: #fbefd9; --critical-soft: #fde8e6;
+  --focus: #1d4ed8;
+  --bg: var(--n-2); --surface: var(--n-1); --surface-2: var(--n-2); --border: var(--n-4);
+  --border-strong: var(--n-6); --text: var(--n-12); --text-2: var(--n-10);
+  --overlay-shadow: 0 8px 24px rgba(26, 31, 38, 0.16);
+
+  /* map palette (identical in both themes so the same colours mean the same thing) */
+  --m-grass: #c4d6a4; --m-crop: #d9cf8e; --m-shrub: #86ab73; --m-forest: #3f6f4c;
+  --m-nonfuel: #8d9db0; --m-burning: #ff6a1a; --m-burnt: #26272b; --m-suppressed: #3aa9d6;
+
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  --fs-1: 11px; --fs-2: 12px; --fs-3: 13px; --fs-4: 14px; --fs-5: 16px; --fs-6: 20px; --fs-7: 24px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  --radius: 6px; --ease: cubic-bezier(0.2, 0, 0, 1); --dur: 150ms;
+}
+:root[data-theme="dark"] {
+  --n-1: #0f1216; --n-2: #151a20; --n-3: #1b2129; --n-4: #222a33; --n-5: #2a333d; --n-6: #343e49;
+  --n-7: #434f5c; --n-8: #5a6775; --n-9: #8793a1; --n-10: #a3adb9; --n-11: #c9d0d8; --n-12: #eef1f4;
+  --accent: #8aa9ff; --accent-hover: #a5bcff; --accent-solid: #3b63d9; --on-accent: #ffffff;
+  --accent-soft: #1c2540;
+  --success: #4cc38a; --warning: #f0a03c; --critical: #ff8077;
+  --success-soft: #12281d; --warning-soft: #2e2210; --critical-soft: #34171a;
+  --focus: #8aa9ff;
+  --bg: var(--n-1); --surface: var(--n-2); --surface-2: var(--n-3); --border: var(--n-5);
+  --border-strong: var(--n-7);
+  --overlay-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+}

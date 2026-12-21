@@ -1,0 +1,63 @@
+{
+  "rows_raw": 1880465,
+  "missing": {
+    "FOD_ID": 0,
+    "FIRE_YEAR": 0,
+    "DISCOVERY_DATE": 0,
+    "DISCOVERY_DOY": 0,
+    "DISCOVERY_TIME": 882638,
+    "STAT_CAUSE_DESCR": 0,
+    "CONT_DATE": 891531,
+    "FIRE_SIZE": 0,
+    "FIRE_SIZE_CLASS": 0,
+    "LATITUDE": 0,
+    "LONGITUDE": 0,
+    "OWNER_DESCR": 0,
+    "STATE": 0
+  },
+  "duplicate_fod_id": 0,
+  "dropped_bad_geo": 0,
+  "dropped_nonpositive_size": 0,
+  "year_mismatch_dropped": 4,
+  "rows_clean": 1880461,
+  "cause_missing_or_undefined": 166723,
+  "discovery_time_missing_share": 0.469,
+  "large_share": 0.0288,
+  "size_ha_quantiles": {
+    "0.5": 0.40468564224,
+    "0.9": 6.879655918079999,
+    "0.99": 186.15539543039998,
+    "0.999": 4856.2277068799995
+  },
+  "years": [
+    1992,
+    2015
+  ],
+  "splits": {
+    "train": {
+      "rows": 1430228,
+      "large": 40620,
+      "years": [
+        1992,
+        2009
+      ]
+    },
+    "valid": {
+      "rows": 243209,
+      "large": 8329,
+      "years": [
+        2010,
+        2012
+      ]
+    },
+    "test": {
+      "rows": 207024,
+      "large": 5144,
+      "years": [
+        2013,
+        2015
+      ]
+    }
+  },
+  "leakage_note": "Splits are by discovery year; no record appears in two splits (FOD_ID unique, checked)."
+}

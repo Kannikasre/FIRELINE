@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "bytes": 3795,
+      "citation": "Hersbach et al. 2023 ERA5 via Open-Meteo, https://open-meteo.com/en/docs/historical-weather-api",
+      "downloaded": "2026-12-19",
+      "licence": "CC-BY-4.0 (Open-Meteo; contains Copernicus ERA5 data)",
+      "path": "data/raw/weather/open_meteo_2024-01-01_2024-01-03.json",
+      "sha256": "b31c3e42adf6a74760f95b68f5f875a97ec3f84b50486b3bf58fe0ab28b73a28",
+      "source": "weather",
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=11.4&longitude=76.7&start_date=2024-01-01&end_date=2024-01-03&hourly=temperature_2m%2Crelative_humidity_2m%2Cprecipitation%2Cwind_speed_10m%2Cwind_direction_10m%2Cwind_gusts_10m&wind_speed_unit=ms&timezone=UTC"
+    },
+    {
+      "bytes": 8932,
+      "citation": "Cortez & Morais 2007, UCI Forest Fires",
+      "downloaded": "2026-12-19",
+      "licence": "CC-BY-4.0",
+      "path": "data/raw/uci/forest_fires.zip",
+      "sha256": "abd40d6142b5e30fea73ff7292f91dcdd8b64bf3b3f36e20f96c37f5d14f06fb",
+      "source": "uci",
+      "url": "https://archive.ics.uci.edu/static/public/162/forest+fires.zip"
+    }
+  ]
+}

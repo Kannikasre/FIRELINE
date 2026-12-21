@@ -1,0 +1,2133 @@
+{
+ "label": "SYNTHETIC terrain and scenarios. Fuel and unit parameters are uncalibrated assumptions.",
+ "lineage": {
+  "git_commit": "none (not a git repository)",
+  "config_sha256": "70df7100b03a84cc6bc8cd04bf5cd078a7d753f2f9d887b31a0ab26e269e0272",
+  "data_manifest_sha256": "e2529d2c821b2760357dc23aa2109a3aa7c700f4f2a40aca963c8980a6ffc729",
+  "python": "3.14.5",
+  "numpy": "2.4.6",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpus": 16,
+  "elapsed_s": 1536.5,
+  "main_seeds": [
+   1000,
+   1099
+  ],
+  "adapt_seeds": [
+   2000,
+   2019
+  ],
+  "sens_seeds": [
+   3000,
+   3019
+  ],
+  "data": "SYNTHETIC terrain and scenarios"
+ },
+ "strategies": {
+  "S0": "S0 no response",
+  "S1": "S1 greedy nearest (baseline)",
+  "S2": "S2 static random",
+  "S3": "S3 threat+Hungarian, no risk",
+  "S3p": "S3 threat+Hungarian, physics risk",
+  "S4": "S4 predictive MPC, no risk",
+  "S4p": "S4 predictive MPC, physics risk (main method)",
+  "S3p_nb": "S3 physics risk, no firebreaks",
+  "S4p_nb": "S4 physics risk, no firebreaks"
+ },
+ "main": {
+  "n_scenarios": 100,
+  "summary": {
+   "S0": {
+    "n": 100,
+    "burned_ha": {
+     "mean": 585.39,
+     "ci_lo": 509.49,
+     "ci_hi": 663.53,
+     "median": 521.5,
+     "worst": 1791.0
+    },
+    "containment_min": {
+     "mean": 889.9,
+     "ci_lo": 847.095,
+     "ci_hi": 926.2025,
+     "median": 960.0,
+     "worst": 960.0
+    },
+    "peak_active_cells": {
+     "mean": 93.56,
+     "ci_lo": 82.4395,
+     "ci_hi": 104.75074999999998,
+     "median": 91.5,
+     "worst": 246.0
+    },
+    "actions": {
+     "mean": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0,
+     "median": 0.0,
+     "worst": 0.0
+    },
+    "water_used": {
+     "mean": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0,
+     "median": 0.0,
+     "worst": 0.0
+    },
+    "travel_m": {
+     "mean": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0,
+     "median": 0.0,
+     "worst": 0.0
+    },
+    "utilisation": {
+     "mean": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0,
+     "median": 0.0,
+     "worst": 0.0
+    },
+    "safety_violations": {
+     "mean": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0,
+     "median": 0.0,
+     "worst": 0.0
+    },
+    "value_burned": {
+     "mean": 861.8212974360421,
+     "ci_lo": 734.5260805517469,
+     "ci_hi": 990.9964880355253,
+     "median": 752.9046346965861,
+     "worst": 2712.44731832958
+    },
+    "decision_ms_mean": {
+     "mean": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0,
+     "median": 0.0,
+     "worst": 0.0
+    },
+    "contained_rate": 0.17,
+    "travel_per_unit_m": 0.0,
+    "idle_fraction": null,
+    "value_protected": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "S1": {
+    "n": 100,
+    "burned_ha": {
+     "mean": 131.44,
+     "ci_lo": 85.73875,
+     "ci_hi": 185.02025,
+     "median": 11.0,
+     "worst": 1249.0
+    },
+    "containment_min": {
+     "mean": 311.7,
+     "ci_lo": 245.6,
+     "ci_hi": 382.30249999999995,
+     "median": 125.0,
+     "worst": 960.0
+    },
+    "peak_active_cells": {
+     "mean": 24.0,
+     "ci_lo": 16.8895,
+     "ci_hi": 32.241749999999975,
+     "median": 5.0,
+     "worst": 165.0
+    },
+    "actions": {
+     "mean": 16.97,
+     "ci_lo": 12.91975,
+     "ci_hi": 21.38049999999999,
+     "median": 6.0,
+     "worst": 80.0
+    },
+    "water_used": {
+     "mean": 45.19,
+     "ci_lo": 34.849000000000004,
+     "ci_hi": 56.750249999999994,
+     "median": 21.0,
+     "worst": 231.0
+    },
+    "travel_m": {
+     "mean": 17487.20071277322,
+     "ci_lo": 14010.287990933466,
+     "ci_hi": 21361.83723912321,
+     "median": 9371.320343559642,
+     "worst": 112833.72285648472
+    },
+    "utilisation": {
+     "mean": 0.9007925254985143,
+     "ci_lo": 0.8854889522012608,
+     "ci_hi": 0.9157021184606869,
+     "median": 0.9,
+     "worst": 1.0
+    },
+    "safety_violations": {
+     "mean": 0.0,
+     "ci_lo": 0.0,
+     "ci_hi": 0.0,
+     "median": 0.0,
+     "worst": 0.0
+    },
+    "value_burned": {
+     "mean": 199.48560838222215,
+     "ci_lo": 126.1204019477547,
+     "ci_hi": 287.30515062423336,
+     "median": 13.637633633794353,
+     "worst": 2185.7987394751585
+    },
+    "decision_ms_mean": {
+     "mean": 39.36251857788785,
+     "ci_lo": 29.8677212249089,
+     "ci_hi": 49.249943591909044,
+     "median": 16.615191322421232,
+     "worst": 223.75600000304985
+    },
+    "contained_rate": 0.86,
+    "travel_per_unit_m": 4171.629086067913,
+    "idle_fraction": 0.0992074745014857,
+    "value_protected": {
+     "mean": 662.3356890538201,
+     "ci": [
+      563.0426463179479,
+      761.9363526759986
+     ]
+    }
+   },
+   "S2": {
+    "n": 100,
+    "burned_ha": {
+     "mean": 395.8,
+     "ci_lo": 320.25825,
+     "ci_hi": 476.85624999999993,
+     "median": 322.5,
+     "worst": 1661.0
+    },
+    "containment_min": {
+     "mean": 697.7,
+     "ci_lo": 622.5975,
+     "ci_hi": 769.4024999999999,
+     "median": 960.0,
+     "worst": 960.0
+    },
+    "peak_active_cells": {
+     "mean": 64.36,
+     "ci_lo": 53.34975,
+     "ci_hi": 75.63,
+     "median": 54.5,
+     "worst": 225.0
+    },
+    "actions": {
+     "mean": 3.62,
+     "ci_lo": 2.8,
+     "ci_hi": 4.49,
+     "median": 2.0,
+     "worst": 19.0
+    },
+    "water_used": {
+     "mean": 15.71,
+     "ci_lo": 11.18,
+     "ci_hi": 20.83,
+     "median": 7.0,
+     "worst": 150.0
+    },
+    "travel_m": {
+     "mean": 12167.337438825567,
+     "ci_lo": 10788.439616619922,
+     "ci_hi": 13733.594761606975,
+     "median": 10837.615433949872,
+     "worst": 57544.574285494884
+    },
+    "utilisation": {
+     "mean": 0.3582748429808976,
+     "ci_lo": 0.3016754786035253,
+     "ci_hi": 0.41911093892727336,
+     "median": 0.2065972222222222,
+     "worst": 1.0
+    },
+    "safety_violations": {
+     "mean": 0.15,
+     "ci_lo": 0.08,
+     "ci_hi": 0.22,
+     "median": 0.0,
+     "worst": 1.0
+    },
+    "value_burned": {
+     "mean": 592.3464593381938,
+     "ci_lo": 470.9049018398037,
+     "ci_hi": 723.62100710996,
+     "median": 434.4455214341294,
+     "worst": 2521.589192798106
+    },
+    "decision_ms_mean": {
+     "mean": 35.887345352176254,
+     "ci_lo": 27.272789961786373,
+     "ci_hi": 44.96435707121227,
+     "median": 14.102555723638943,
+     "worst": 156.51930521016766
+    },
+    "contained_rate": 0.37,
+    "travel_per_unit_m": 2707.805334916367,
+    "idle_fraction": 0.6417251570191024,
+    "value_protected": {
+     "mean": 269.4748380978484,
+     "ci": [
+      196.9354471958904,
+      349.9065560085946
+     ]
+    }
+   },
+   "S3": {
+    "n": 100,
+    "burned_ha": {
+     "mean": 60.41,
+     "ci_lo": 25.249,
+     "ci_hi": 106.59549999999993,
+     "median": 7.0,
+     "worst": 1313.0
+    },
+    "containment_min": {
+     "mean": 162.4,
+     "ci_lo": 117.4975,
+     "ci_hi": 211.80249999999998,
+     "median": 80.0,
+     "worst": 960.0
+    },
+    "peak_active_cells": {
+     "mean": 13.22,
+     "ci_lo": 7.46,
+     "ci_hi": 20.610249999999997,
+     "median": 5.0,
+     "worst": 224.0
+    },
+    "actions": {
+     "mean": 7.26,
+     "ci_lo": 5.19,
+     "ci_hi": 9.61,
+     "median": 3.0,
+     "worst": 51.0
+    },
+    "water_used": {
+     "mean": 27.17,
+     "ci_lo": 20.4895,
+     "ci_hi": 34.70025,
+     "median": 15.0,
+     "worst": 198.0
+    },
+    "travel_m": {
+     "mean": 7418.75511859505,
+     "ci_lo": 5369.582327664358,
+     "ci_hi": 9722.512954137837,
+     "median": 3467.766952966369,
+     "worst": 50642.84989122454
+    },
+    "utilisation": {
+     "mean": 0.5482829786665554,
+     "ci_lo": 0.5024843995998708,
+     "ci_hi": 0.5930211090659505,
+     "median": 0.5333333333333333,
+     "worst": 1.0
+    },
+    "safety_violations": {
+     "mean": 0.04,
+     "ci_lo": 0.01,
+     "ci_hi": 0.08,
+     "median": 0.0,
+     "worst": 1.0
+    },
+    "value_burned": {
+     "mean": 84.96718043841526,
+     "ci_lo": 36.211607021419496,
+     "ci_hi": 149.47687559014767,
+     "median": 8.612604575905198,
+     "worst": 1984.3344154923366
+    },
+    "decision_ms_mean": {
+     "mean": 50.88667027116664,
+     "ci_lo": 38.49253192834023,
+     "ci_hi": 63.892266398010285,
+     "median": 19.426675001644377,
+     "worst": 263.7771333344669
+    },
+    "contained_rate": 0.94,
+    "travel_per_unit_m": 2008.8464728815763,
+    "idle_fraction": 0.4517170213334446,
+    "value_protected": {
+     "mean": 776.854116997627,
+     "ci": [
+      664.2140644806104,
+      894.3838641494633
+     ]
+    }
+   },
+   "S3p": {
+    "n": 100,
+    "burned_ha": {
+     "mean": 62.73,
+     "ci_lo": 25.988999999999997,
+     "ci_hi": 110.34025,
+     "median": 7.0,
+     "worst": 1313.0
+    },
+    "containment_min": {
+     "mean": 160.2,
+     "ci_lo": 117.0975,
+     "ci_hi": 207.7,
+     "median": 80.0,
+     "worst": 960.0
+    },
+    "peak_active_cells": {
+     "mean": 13.97,
+     "ci_lo": 7.76,
+     "ci_hi": 21.97,
+     "median": 5.0,
+     "worst": 230.0
+    },
+    "actions": {
+     "mean": 6.73,
+     "ci_lo": 4.9,
+     "ci_hi": 8.81,
+     "median": 3.0,
+     "worst": 50.0
+    },
+    "water_used": {
+     "mean": 26.27,
+     "ci_lo": 19.90925,
+     "ci_hi": 33.42,
+     "median": 15.0,
+     "worst": 192.0
+    },
+    "travel_m": {
+     "mean": 7244.233257294353,
+     "ci_lo": 5295.108319844258,
+     "ci_hi": 9392.311269991958,
+     "median": 3494.974746830583,
+     "worst": 51815.64209736032
+    },
+    "utilisation": {
+     "mean": 0.5525370516227942,
+     "ci_lo": 0.506548860336953,
+     "ci_hi": 0.5983445594422478,
+     "median": 0.5154761904761904,
+     "worst": 1.0
+    },
+    "safety_violations": {
+     "mean": 0.04,
+     "ci_lo": 0.01,
+     "ci_hi": 0.08,
+     "median": 0.0,
+     "worst": 1.0
+    },
+    "value_burned": {
+     "mean": 90.4587082517493,
+     "ci_lo": 38.25876633447601,
+     "ci_hi": 157.4658089052868,
+     "median": 8.311008597077283,
+     "worst": 1994.2136960209125
+    },
+    "decision_ms_mean": {
+     "mean": 408.5958655100457,
+     "ci_lo": 309.2006299467011,
+     "ci_hi": 513.1519186112308,
+     "median": 135.32334523396068,
+     "worst": 1748.2134499878157
+    },
+    "contained_rate": 0.95,
+    "travel_per_unit_m": 1970.269404367541,
+    "idle_fraction": 0.4474629483772058,
+    "value_protected": {
+     "mean": 771.3625891842929,
+     "ci": [
+      658.2521544972014,
+      888.8065757624614
+     ]
+    }
+   },
+   "S4": {
+    "n": 100,
+    "burned_ha": {
+     "mean": 69.62,
+     "ci_lo": 32.668,
+     "ci_hi": 117.94,
+     "median": 7.0,
+     "worst": 1295.0
+    },
+    "containment_min": {
+     "mean": 171.6,
+     "ci_lo": 124.2,
+     "ci_hi": 223.9,
+     "median": 80.0,
+     "worst": 960.0
+    },
+    "peak_active_cells": {
+     "mean": 14.89,
+     "ci_lo": 8.62,
+     "ci_hi": 22.79,
+     "median": 4.5,
+     "worst": 209.0
+    },
+    "actions": {
+     "mean": 7.0,
+     "ci_lo": 5.0,
+     "ci_hi": 9.31,
+     "median": 3.0,
+     "worst": 50.0
+    },
+    "water_used": {
+     "mean": 25.6,
+     "ci_lo": 19.87,
+     "ci_hi": 32.02124999999999,
+     "median": 15.0,
+     "worst": 192.0
+    },
+    "travel_m": {
+     "mean": 7365.566301777093,
+     "ci_lo": 5378.158294463547,
+     "ci_hi": 9531.954137830058,
+     "median": 3470.710678118655,
+     "worst": 51978.38379715726
+    },
+    "utilisation": {
+     "mean": 0.5329669361051915,
+     "ci_lo": 0.48969726532229285,
+     "ci_hi": 0.5760700007908186,
+     "median": 0.49603174603174605,
+     "worst": 0.9777777777777777
+    },
+    "safety_violations": {
+     "mean": 0.05,
+     "ci_lo": 0.01,
+     "ci_hi": 0.11,
+     "median": 0.0,
+     "worst": 2.0
+    },
+    "value_burned": {
+     "mean": 101.19828838281707,
+     "ci_lo": 47.42820836072823,
+     "ci_hi": 170.150202038831,
+     "median": 8.311008597077283,
+     "worst": 1780.4313600156695
+    },
+    "decision_ms_mean": {
+     "mean": 1344.3332859225982,
+     "ci_lo": 1026.8253599359566,
+     "ci_hi": 1698.6903213932337,
+     "median": 580.8504202342149,
+     "worst": 7552.837700000964
+    },
+    "contained_rate": 0.92,
+    "travel_per_unit_m": 2016.412738806229,
+    "idle_fraction": 0.4670330638948085,
+    "value_protected": {
+     "mean": 760.6230090532251,
+     "ci": [
+      647.1268117931118,
+      879.27601327346
+     ]
+    }
+   },
+   "S4p": {
+    "n": 100,
+    "burned_ha": {
+     "mean": 58.15,
+     "ci_lo": 23.46875,
+     "ci_hi": 102.95074999999999,
+     "median": 7.0,
+     "worst": 1218.0
+    },
+    "containment_min": {
+     "mean": 150.2,
+     "ci_lo": 109.5975,
+     "ci_hi": 196.50249999999997,
+     "median": 80.0,
+     "worst": 960.0
+    },
+    "peak_active_cells": {
+     "mean": 13.26,
+     "ci_lo": 7.41975,
+     "ci_hi": 20.8,
+     "median": 4.5,
+     "worst": 205.0
+    },
+    "actions": {
+     "mean": 6.23,
+     "ci_lo": 4.39,
+     "ci_hi": 8.42,
+     "median": 3.0,
+     "worst": 50.0
+    },
+    "water_used": {
+     "mean": 23.41,
+     "ci_lo": 18.27,
+     "ci_hi": 29.360249999999997,
+     "median": 15.0,
+     "worst": 192.0
+    },
+    "travel_m": {
+     "mean": 6506.79761570717,
+     "ci_lo": 4795.479449568312,
+     "ci_hi": 8428.421624429144,
+     "median": 3419.238815542512,
+     "worst": 46920.310216782964
+    },
+    "utilisation": {
+     "mean": 0.5182825922899795,
+     "ci_lo": 0.4762882526492988,
+     "ci_hi": 0.5602950954446979,
+     "median": 0.4796875,
+     "worst": 0.9722222222222222
+    },
+    "safety_violations": {
+     "mean": 0.02,
+     "ci_lo": 0.0,
+     "ci_hi": 0.05,
+     "median": 0.0,
+     "worst": 1.0
+    },
+    "value_burned": {
+     "mean": 85.9579276220037,
+     "ci_lo": 34.71027557586827,
+     "ci_hi": 153.18798582193887,
+     "median": 8.311008597077283,
+     "worst": 1981.0350137272421
+    },
+    "decision_ms_mean": {
+     "mean": 1270.2052373343643,
+     "ci_lo": 967.7058013384569,
+     "ci_hi": 1628.1471549374905,
+     "median": 647.6930857128796,
+     "worst": 8449.553133337758
+    },
+    "contained_rate": 0.94,
+    "travel_per_unit_m": 1744.804331677703,
+    "idle_fraction": 0.4817174077100205,
+    "value_protected": {
+     "mean": 775.8633698140385,
+     "ci": [
+      661.7229895153399,
+      894.086796216676
+     ]
+    }
+   },
+   "S3p_nb": {
+    "n": 100,
+    "burned_ha": {
+     "mean": 73.14,
+     "ci_lo": 31.3385,
+     "ci_hi": 126.36174999999997,
+     "median": 7.0,
+     "worst": 1426.0
+    },
+    "containment_min": {
+     "mean": 165.9,
+     "ci_lo": 120.9975,
+     "ci_hi": 216.6,
+     "median": 80.0,
+     "worst": 960.0
+    },
+    "peak_active_cells": {
+     "mean": 16.11,
+     "ci_lo": 8.989,
+     "ci_hi": 24.99,
+     "median": 5.0,
+     "worst": 241.0
+    },
+    "actions": {
+     "mean": 5.8,
+     "ci_lo": 4.34,
+     "ci_hi": 7.4,
+     "median": 3.0,
+     "worst": 36.0
+    },
+    "water_used": {
+     "mean": 26.46,
+     "ci_lo": 20.10975,
+     "ci_hi": 33.710499999999996,
+     "median": 15.0,
+     "worst": 188.0
+    },
+    "travel_m": {
+     "mean": 6303.378351510913,
+     "ci_lo": 4491.199445341215,
+     "ci_hi": 8311.138961823139,
+     "median": 2821.320343559643,
+     "worst": 44122.03461105331
+    },
+    "utilisation": {
+     "mean": 0.3855871830183885,
+     "ci_lo": 0.34438198794139097,
+     "ci_hi": 0.4283802920215397,
+     "median": 0.3333333333333333,
+     "worst": 0.9965277777777778
+    },
+    "safety_violations": {
+     "mean": 0.03,
+     "ci_lo": 0.0,
+     "ci_hi": 0.08,
+     "median": 0.0,
+     "worst": 2.0
+    },
+    "value_burned": {
+     "mean": 111.891823980358,
+     "ci_lo": 47.83696376124998,
+     "ci_hi": 194.8012207322834,
+     "median": 8.311008597077283,
+     "worst": 2416.469326514004
+    },
+    "decision_ms_mean": {
+     "mean": 364.01915541412166,
+     "ci_lo": 273.83613749137356,
+     "ci_hi": 458.7592075285978,
+     "median": 139.83250357809345,
+     "worst": 1831.0982499970123
+    },
+    "contained_rate": 0.93,
+    "travel_per_unit_m": 1739.8580848109218,
+    "idle_fraction": 0.6144128169816114,
+    "value_protected": {
+     "mean": 749.9294734556842,
+     "ci": [
+      636.9863533178124,
+      867.759980205553
+     ]
+    }
+   },
+   "S4p_nb": {
+    "n": 100,
+    "burned_ha": {
+     "mean": 64.32,
+     "ci_lo": 27.599500000000003,
+     "ci_hi": 112.83,
+     "median": 7.0,
+     "worst": 1356.0
+    },
+    "containment_min": {
+     "mean": 153.7,
+     "ci_lo": 112.6975,
+     "ci_hi": 202.20499999999993,
+     "median": 80.0,
+     "worst": 960.0
+    },
+    "peak_active_cells": {
+     "mean": 14.45,
+     "ci_lo": 8.22,
+     "ci_hi": 22.53,
+     "median": 5.0,
+     "worst": 235.0
+    },
+    "actions": {
+     "mean": 5.02,
+     "ci_lo": 3.82,
+     "ci_hi": 6.39,
+     "median": 3.0,
+     "worst": 37.0
+    },
+    "water_used": {
+     "mean": 23.81,
+     "ci_lo": 18.6295,
+     "ci_hi": 29.79,
+     "median": 15.0,
+     "worst": 192.0
+    },
+    "travel_m": {
+     "mean": 5543.195451878615,
+     "ci_lo": 4082.1950251346907,
+     "ci_hi": 7206.426606992442,
+     "median": 2782.842712474619,
+     "worst": 45633.30444827412
+    },
+    "utilisation": {
+     "mean": 0.3659673975733056,
+     "ci_lo": 0.32740034832728243,
+     "ci_hi": 0.40602030621919544,
+     "median": 0.3260416666666667,
+     "worst": 0.9722222222222222
+    },
+    "safety_violations": {
+     "mean": 0.02,
+     "ci_lo": 0.0,
+     "ci_hi": 0.05,
+     "median": 0.0,
+     "worst": 1.0
+    },
+    "value_burned": {
+     "mean": 100.0301061600795,
+     "ci_lo": 42.254415168012535,
+     "ci_hi": 176.2910562537717,
+     "median": 8.678951918381031,
+     "worst": 2147.418154099117
+    },
+    "decision_ms_mean": {
+     "mean": 1242.8354751957274,
+     "ci_lo": 952.5420941463105,
+     "ci_hi": 1571.0691421579008,
+     "median": 628.6231154396827,
+     "worst": 8036.043799998879
+    },
+    "contained_rate": 0.94,
+    "travel_per_unit_m": 1502.4572741261456,
+    "idle_fraction": 0.6340326024266945,
+    "value_protected": {
+     "mean": 761.7911912759628,
+     "ci": [
+      648.7647676478366,
+      879.836775422259
+     ]
+    }
+   }
+  },
+  "comparisons": [
+   {
+    "new": "S0",
+    "base": "S1",
+    "kpi": "burned_ha",
+    "mean_diff": 453.95,
+    "ci_lo": 394.79875,
+    "ci_hi": 515.7287499999999,
+    "median_diff": 425.5,
+    "p_wilcoxon": 1.2178269779433924e-17,
+    "rank_biserial": 1.0,
+    "cohen_dz": 1.4655551178177535,
+    "wins": 0,
+    "ties": 3,
+    "losses": 97,
+    "p_holm": 9.742615823547139e-17
+   },
+   {
+    "new": "S0",
+    "base": "S1",
+    "kpi": "containment_min",
+    "mean_diff": 578.2,
+    "ci_lo": 507.08500000000004,
+    "ci_hi": 646.6025,
+    "median_diff": 765.0,
+    "p_wilcoxon": 1.1484477127833462e-15,
+    "rank_biserial": 1.0,
+    "cohen_dz": 1.5905867147452335,
+    "wins": 0,
+    "ties": 15,
+    "losses": 85
+   },
+   {
+    "new": "S0",
+    "base": "S1",
+    "kpi": "water_used",
+    "mean_diff": -45.19,
+    "ci_lo": -56.75025,
+    "ci_hi": -34.84900000000002,
+    "median_diff": -21.0,
+    "p_wilcoxon": 3.716636126748781e-18,
+    "rank_biserial": -1.0,
+    "cohen_dz": -0.8134228824800125,
+    "wins": 100,
+    "ties": 0,
+    "losses": 0
+   },
+   {
+    "new": "S0",
+    "base": "S1",
+    "kpi": "travel_m",
+    "mean_diff": -17487.20071277322,
+    "ci_lo": -21361.83723912321,
+    "ci_hi": -14010.287990933466,
+    "median_diff": -9371.320343559642,
+    "p_wilcoxon": 3.896120241954008e-18,
+    "rank_biserial": -1.0,
+    "cohen_dz": -0.9193265071684675,
+    "wins": 100,
+    "ties": 0,
+    "losses": 0
+   },
+   {
+    "new": "S2",
+    "base": "S1",
+    "kpi": "burned_ha",
+    "mean_diff": 264.36,
+    "ci_lo": 214.779,
+    "ci_hi": 314.9935,
+    "median_diff": 201.0,
+    "p_wilcoxon": 1.0376584466639649e-15,
+    "rank_biserial": 0.9846782431052093,
+    "cohen_dz": 1.0339263949595392,
+    "wins": 4,
+    "ties": 12,
+    "losses": 84,
+    "p_holm": 7.263609126647754e-15
+   },
+   {
+    "new": "S2",
+    "base": "S1",
+    "kpi": "containment_min",
+    "mean_diff": 386.0,
+    "ci_lo": 312.89,
+    "ci_hi": 459.60249999999996,
+    "median_diff": 295.0,
+    "p_wilcoxon": 1.7274249265504453e-13,
+    "rank_biserial": 0.9481481481481482,
+    "cohen_dz": 1.0144350162028795,
+    "wins": 6,
+    "ties": 20,
+    "losses": 74
+   },
+   {
+    "new": "S2",
+    "base": "S1",
+    "kpi": "water_used",
+    "mean_diff": -29.48,
+    "ci_lo": -39.950250000000004,
+    "ci_hi": -20.077500000000036,
+    "median_diff": -11.5,
+    "p_wilcoxon": 2.018198180317123e-09,
+    "rank_biserial": -0.731585518102372,
+    "cohen_dz": -0.5784100125613407,
+    "wins": 73,
+    "ties": 11,
+    "losses": 16
+   },
+   {
+    "new": "S2",
+    "base": "S1",
+    "kpi": "travel_m",
+    "mean_diff": -5319.863273947654,
+    "ci_lo": -8726.17109897741,
+    "ci_hi": -2203.318851682288,
+    "median_diff": 954.1630560342614,
+    "p_wilcoxon": 0.3023076019657809,
+    "rank_biserial": -0.1188118811881188,
+    "cohen_dz": -0.32067687809913153,
+    "wins": 43,
+    "ties": 0,
+    "losses": 57
+   },
+   {
+    "new": "S3",
+    "base": "S1",
+    "kpi": "burned_ha",
+    "mean_diff": -71.03,
+    "ci_lo": -109.73025,
+    "ci_hi": -37.15,
+    "median_diff": -2.0,
+    "p_wilcoxon": 1.3282819444674342e-08,
+    "rank_biserial": -0.7867494824016563,
+    "cohen_dz": -0.3747630305055289,
+    "wins": 61,
+    "ties": 31,
+    "losses": 8,
+    "p_holm": 6.64140972233717e-08
+   },
+   {
+    "new": "S3",
+    "base": "S1",
+    "kpi": "containment_min",
+    "mean_diff": -149.3,
+    "ci_lo": -203.7025,
+    "ci_hi": -97.8,
+    "median_diff": -30.0,
+    "p_wilcoxon": 1.0881818528880701e-09,
+    "rank_biserial": -0.8564530289727832,
+    "cohen_dz": -0.5529112144700588,
+    "wins": 58,
+    "ties": 33,
+    "losses": 9
+   },
+   {
+    "new": "S3",
+    "base": "S1",
+    "kpi": "water_used",
+    "mean_diff": -18.02,
+    "ci_lo": -27.5205,
+    "ci_hi": -9.299250000000011,
+    "median_diff": -2.0,
+    "p_wilcoxon": 3.2883104344144155e-05,
+    "rank_biserial": -0.5590522028878193,
+    "cohen_dz": -0.38753483842050934,
+    "wins": 52,
+    "ties": 27,
+    "losses": 21
+   },
+   {
+    "new": "S3",
+    "base": "S1",
+    "kpi": "travel_m",
+    "mean_diff": -10068.44559417817,
+    "ci_lo": -13577.615263718712,
+    "ci_hi": -7001.992423037886,
+    "median_diff": -3592.0310216782973,
+    "p_wilcoxon": 1.9646972484870914e-13,
+    "rank_biserial": -0.8467326732673267,
+    "cohen_dz": -0.6052235705277509,
+    "wins": 91,
+    "ties": 0,
+    "losses": 9
+   },
+   {
+    "new": "S3p",
+    "base": "S1",
+    "kpi": "burned_ha",
+    "mean_diff": -68.71,
+    "ci_lo": -108.192,
+    "ci_hi": -34.08575000000007,
+    "median_diff": -2.0,
+    "p_wilcoxon": 4.5343354727467634e-08,
+    "rank_biserial": -0.7517102615694164,
+    "cohen_dz": -0.35456350554998955,
+    "wins": 61,
+    "ties": 30,
+    "losses": 9,
+    "p_holm": 1.360300641824029e-07
+   },
+   {
+    "new": "S3p",
+    "base": "S1",
+    "kpi": "containment_min",
+    "mean_diff": -151.5,
+    "ci_lo": -206.605,
+    "ci_hi": -99.1,
+    "median_diff": -20.0,
+    "p_wilcoxon": 3.0318124121103213e-09,
+    "rank_biserial": -0.8269394714407502,
+    "cohen_dz": -0.5487293137322702,
+    "wins": 58,
+    "ties": 32,
+    "losses": 10
+   },
+   {
+    "new": "S3p",
+    "base": "S1",
+    "kpi": "water_used",
+    "mean_diff": -18.92,
+    "ci_lo": -28.7805,
+    "ci_hi": -10.08,
+    "median_diff": -1.0,
+    "p_wilcoxon": 4.936006100427736e-05,
+    "rank_biserial": -0.5502283105022832,
+    "cohen_dz": -0.39796797365412084,
+    "wins": 51,
+    "ties": 28,
+    "losses": 21
+   },
+   {
+    "new": "S3p",
+    "base": "S1",
+    "kpi": "travel_m",
+    "mean_diff": -10242.967455478869,
+    "ci_lo": -13753.784442799395,
+    "ci_hi": -7048.3380671850255,
+    "median_diff": -3649.137802864845,
+    "p_wilcoxon": 2.4167115696035035e-14,
+    "rank_biserial": -0.8784158415841584,
+    "cohen_dz": -0.5955694270129455,
+    "wins": 93,
+    "ties": 0,
+    "losses": 7
+   },
+   {
+    "new": "S4",
+    "base": "S1",
+    "kpi": "burned_ha",
+    "mean_diff": -61.82,
+    "ci_lo": -100.4835,
+    "ci_hi": -27.619000000000014,
+    "median_diff": -2.0,
+    "p_wilcoxon": 2.731348064867001e-07,
+    "rank_biserial": -0.7277250113071009,
+    "cohen_dz": -0.3211790164202612,
+    "wins": 57,
+    "ties": 34,
+    "losses": 9,
+    "p_holm": 5.462696129734002e-07
+   },
+   {
+    "new": "S4",
+    "base": "S1",
+    "kpi": "containment_min",
+    "mean_diff": -140.1,
+    "ci_lo": -196.0,
+    "ci_hi": -86.69750000000003,
+    "median_diff": -10.0,
+    "p_wilcoxon": 4.404683523313347e-08,
+    "rank_biserial": -0.7865384615384615,
+    "cohen_dz": -0.49738935710669496,
+    "wins": 53,
+    "ties": 36,
+    "losses": 11
+   },
+   {
+    "new": "S4",
+    "base": "S1",
+    "kpi": "water_used",
+    "mean_diff": -19.59,
+    "ci_lo": -29.330499999999997,
+    "ci_hi": -10.849750000000004,
+    "median_diff": 0.0,
+    "p_wilcoxon": 9.601970622722311e-05,
+    "rank_biserial": -0.5439045183290707,
+    "cohen_dz": -0.4155740318078656,
+    "wins": 47,
+    "ties": 32,
+    "losses": 21
+   },
+   {
+    "new": "S4",
+    "base": "S1",
+    "kpi": "travel_m",
+    "mean_diff": -10121.63441099613,
+    "ci_lo": -13703.971792373566,
+    "ci_hi": -6961.574443163897,
+    "median_diff": -3502.081528017131,
+    "p_wilcoxon": 7.750573336657351e-13,
+    "rank_biserial": -0.8253465346534653,
+    "cohen_dz": -0.5891839957713347,
+    "wins": 91,
+    "ties": 0,
+    "losses": 9
+   },
+   {
+    "new": "S4p",
+    "base": "S1",
+    "kpi": "burned_ha",
+    "mean_diff": -73.29,
+    "ci_lo": -111.0915,
+    "ci_hi": -40.23975000000001,
+    "median_diff": -2.0,
+    "p_wilcoxon": 3.0018653881030458e-09,
+    "rank_biserial": -0.8331870061457419,
+    "cohen_dz": -0.39706944730245847,
+    "wins": 59,
+    "ties": 33,
+    "losses": 8,
+    "p_holm": 1.8011192328618274e-08
+   },
+   {
+    "new": "S4p",
+    "base": "S1",
+    "kpi": "containment_min",
+    "mean_diff": -161.5,
+    "ci_lo": -214.1,
+    "ci_hi": -111.3,
+    "median_diff": -20.0,
+    "p_wilcoxon": 1.5710349961338724e-10,
+    "rank_biserial": -0.9123543123543123,
+    "cohen_dz": -0.6175711067402595,
+    "wins": 56,
+    "ties": 35,
+    "losses": 9
+   },
+   {
+    "new": "S4p",
+    "base": "S1",
+    "kpi": "water_used",
+    "mean_diff": -21.78,
+    "ci_lo": -31.0905,
+    "ci_hi": -13.399750000000004,
+    "median_diff": -2.5,
+    "p_wilcoxon": 9.500135567679848e-08,
+    "rank_biserial": -0.7387163561076605,
+    "cohen_dz": -0.48205602622259236,
+    "wins": 52,
+    "ties": 31,
+    "losses": 17
+   },
+   {
+    "new": "S4p",
+    "base": "S1",
+    "kpi": "travel_m",
+    "mean_diff": -10980.403097066055,
+    "ci_lo": -14457.34669085071,
+    "ci_hi": -7934.660131795585,
+    "median_diff": -3969.2388155425124,
+    "p_wilcoxon": 1.3046192070412242e-15,
+    "rank_biserial": -0.9207920792079208,
+    "cohen_dz": -0.6538322632284213,
+    "wins": 93,
+    "ties": 0,
+    "losses": 7
+   },
+   {
+    "new": "S3p_nb",
+    "base": "S1",
+    "kpi": "burned_ha",
+    "mean_diff": -58.3,
+    "ci_lo": -98.29375,
+    "ci_hi": -22.90950000000001,
+    "median_diff": -2.0,
+    "p_wilcoxon": 5.902777278623995e-07,
+    "rank_biserial": -0.6865191146881288,
+    "cohen_dz": -0.2955826409678624,
+    "wins": 60,
+    "ties": 30,
+    "losses": 10,
+    "p_holm": 5.902777278623995e-07
+   },
+   {
+    "new": "S3p_nb",
+    "base": "S1",
+    "kpi": "containment_min",
+    "mean_diff": -145.8,
+    "ci_lo": -200.405,
+    "ci_hi": -94.29750000000003,
+    "median_diff": -20.0,
+    "p_wilcoxon": 5.593198217902314e-09,
+    "rank_biserial": -0.824966078697422,
+    "cohen_dz": -0.5328517068677616,
+    "wins": 56,
+    "ties": 34,
+    "losses": 10
+   },
+   {
+    "new": "S3p_nb",
+    "base": "S1",
+    "kpi": "water_used",
+    "mean_diff": -18.73,
+    "ci_lo": -28.510250000000003,
+    "ci_hi": -9.84,
+    "median_diff": -1.0,
+    "p_wilcoxon": 4.3792307384896274e-05,
+    "rank_biserial": -0.5540334855403348,
+    "cohen_dz": -0.39467378763956734,
+    "wins": 51,
+    "ties": 28,
+    "losses": 21
+   },
+   {
+    "new": "S3p_nb",
+    "base": "S1",
+    "kpi": "travel_m",
+    "mean_diff": -11183.82236126231,
+    "ci_lo": -14704.047826341462,
+    "ci_hi": -8016.041645956331,
+    "median_diff": -4852.081528017132,
+    "p_wilcoxon": 1.134832194428921e-15,
+    "rank_biserial": -0.9227722772277228,
+    "cohen_dz": -0.6477894210725685,
+    "wins": 96,
+    "ties": 0,
+    "losses": 4
+   },
+   {
+    "new": "S4p_nb",
+    "base": "S1",
+    "kpi": "burned_ha",
+    "mean_diff": -67.12,
+    "ci_lo": -105.84075,
+    "ci_hi": -33.54875000000001,
+    "median_diff": -2.0,
+    "p_wilcoxon": 1.4748080656833464e-08,
+    "rank_biserial": -0.7898550724637681,
+    "cohen_dz": -0.35655302037395664,
+    "wins": 59,
+    "ties": 32,
+    "losses": 9,
+    "p_holm": 6.64140972233717e-08
+   },
+   {
+    "new": "S4p_nb",
+    "base": "S1",
+    "kpi": "containment_min",
+    "mean_diff": -158.0,
+    "ci_lo": -210.4,
+    "ci_hi": -108.4,
+    "median_diff": -20.0,
+    "p_wilcoxon": 2.986945822775999e-10,
+    "rank_biserial": -0.8983682983682983,
+    "cohen_dz": -0.6079467167315227,
+    "wins": 56,
+    "ties": 35,
+    "losses": 9
+   },
+   {
+    "new": "S4p_nb",
+    "base": "S1",
+    "kpi": "water_used",
+    "mean_diff": -21.38,
+    "ci_lo": -30.8,
+    "ci_hi": -12.99,
+    "median_diff": -2.5,
+    "p_wilcoxon": 2.8444807202766524e-07,
+    "rank_biserial": -0.7007042253521126,
+    "cohen_dz": -0.47220339067496986,
+    "wins": 53,
+    "ties": 29,
+    "losses": 18
+   },
+   {
+    "new": "S4p_nb",
+    "base": "S1",
+    "kpi": "travel_m",
+    "mean_diff": -11944.005260894606,
+    "ci_lo": -15454.003925437346,
+    "ci_hi": -8876.030603534244,
+    "median_diff": -5216.295090390227,
+    "p_wilcoxon": 3.8608189428591764e-17,
+    "rank_biserial": -0.9695049504950495,
+    "cohen_dz": -0.7087687501745403,
+    "wins": 97,
+    "ties": 0,
+    "losses": 3
+   },
+   {
+    "new": "S4p",
+    "base": "S3p",
+    "kpi": "burned_ha",
+    "mean_diff": -4.58,
+    "ci_lo": -13.25175,
+    "ci_hi": 2.3704999999999927,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.5172044553833063,
+    "rank_biserial": -0.1253968253968254,
+    "cohen_dz": -0.11532775329447056,
+    "wins": 19,
+    "ties": 65,
+    "losses": 16
+   },
+   {
+    "new": "S4p",
+    "base": "S3p",
+    "kpi": "containment_min",
+    "mean_diff": -10.0,
+    "ci_lo": -31.105,
+    "ci_hi": 5.8,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.633784427695266,
+    "rank_biserial": -0.10114942528735632,
+    "cohen_dz": -0.10496255413176755,
+    "wins": 16,
+    "ties": 71,
+    "losses": 13
+   },
+   {
+    "new": "S4p",
+    "base": "S3p",
+    "kpi": "water_used",
+    "mean_diff": -2.86,
+    "ci_lo": -5.7002500000000005,
+    "ci_hi": -0.44,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.10951327914026744,
+    "rank_biserial": -0.31907308377896615,
+    "cohen_dz": -0.2067072209793144,
+    "wins": 21,
+    "ties": 67,
+    "losses": 12
+   },
+   {
+    "new": "S4p",
+    "base": "S3p",
+    "kpi": "travel_m",
+    "mean_diff": -737.4356415871822,
+    "ci_lo": -1849.4903143254003,
+    "ci_hi": 120.01047263146974,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.42527178797119436,
+    "rank_biserial": -0.11739820200951877,
+    "cohen_dz": -0.1445145764343524,
+    "wins": 37,
+    "ties": 39,
+    "losses": 24
+   },
+   {
+    "new": "S3p",
+    "base": "S3",
+    "kpi": "burned_ha",
+    "mean_diff": 2.32,
+    "ci_lo": -1.37,
+    "ci_hi": 7.390249999999996,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.9835634684510722,
+    "rank_biserial": -0.004301075268817204,
+    "cohen_dz": 0.10279266637727943,
+    "wins": 15,
+    "ties": 70,
+    "losses": 15
+   },
+   {
+    "new": "S3p",
+    "base": "S3",
+    "kpi": "containment_min",
+    "mean_diff": -2.2,
+    "ci_lo": -11.2,
+    "ci_hi": 7.8,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.22273688404017755,
+    "rank_biserial": -0.30303030303030304,
+    "cohen_dz": -0.04478346166777703,
+    "wins": 14,
+    "ties": 79,
+    "losses": 7
+   },
+   {
+    "new": "S3p",
+    "base": "S3",
+    "kpi": "water_used",
+    "mean_diff": -0.9,
+    "ci_lo": -2.5302499999999997,
+    "ci_hi": 0.68,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.5365329984053667,
+    "rank_biserial": -0.12903225806451613,
+    "cohen_dz": -0.10792154012767524,
+    "wins": 14,
+    "ties": 70,
+    "losses": 16
+   },
+   {
+    "new": "S3p",
+    "base": "S3",
+    "kpi": "travel_m",
+    "mean_diff": -174.52186130069768,
+    "ci_lo": -720.5526039005575,
+    "ci_hi": 414.2063454691845,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.3022252202807355,
+    "rank_biserial": -0.18272425249169436,
+    "cohen_dz": -0.05972469646290489,
+    "wins": 23,
+    "ties": 58,
+    "losses": 19
+   },
+   {
+    "new": "S4p",
+    "base": "S4",
+    "kpi": "burned_ha",
+    "mean_diff": -11.47,
+    "ci_lo": -33.66074999999999,
+    "ci_hi": 2.9,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.06376953513882108,
+    "rank_biserial": -0.3810483870967742,
+    "cohen_dz": -0.12122163230027141,
+    "wins": 18,
+    "ties": 69,
+    "losses": 13
+   },
+   {
+    "new": "S4p",
+    "base": "S4",
+    "kpi": "containment_min",
+    "mean_diff": -21.4,
+    "ci_lo": -45.2,
+    "ci_hi": -3.1,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.16489704543823958,
+    "rank_biserial": -0.3169230769230769,
+    "cohen_dz": -0.1965488830387453,
+    "wins": 15,
+    "ties": 75,
+    "losses": 10
+   },
+   {
+    "new": "S4p",
+    "base": "S4",
+    "kpi": "water_used",
+    "mean_diff": -2.19,
+    "ci_lo": -4.73,
+    "ci_hi": 0.06024999999999636,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.18239226341067338,
+    "rank_biserial": -0.2881773399014778,
+    "cohen_dz": -0.17714230832409403,
+    "wins": 16,
+    "ties": 72,
+    "losses": 12
+   },
+   {
+    "new": "S4p",
+    "base": "S4",
+    "kpi": "travel_m",
+    "mean_diff": -858.7686860699231,
+    "ci_lo": -1837.9800994821442,
+    "ci_hi": -5.513295347292413,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.4003118856359503,
+    "rank_biserial": -0.13945578231292516,
+    "cohen_dz": -0.18124151370494312,
+    "wins": 25,
+    "ties": 52,
+    "losses": 23
+   },
+   {
+    "new": "S4p",
+    "base": "S4p_nb",
+    "kpi": "burned_ha",
+    "mean_diff": -6.17,
+    "ci_lo": -19.35,
+    "ci_hi": 2.3702499999999964,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.3828125,
+    "rank_biserial": -0.3888888888888889,
+    "cohen_dz": -0.10713177658988975,
+    "wins": 5,
+    "ties": 92,
+    "losses": 3
+   },
+   {
+    "new": "S4p",
+    "base": "S4p_nb",
+    "kpi": "containment_min",
+    "mean_diff": -3.5,
+    "ci_lo": -15.3,
+    "ci_hi": 4.8,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.75,
+    "rank_biserial": -0.3333333333333333,
+    "cohen_dz": -0.06552328053494609,
+    "wins": 2,
+    "ties": 97,
+    "losses": 1
+   },
+   {
+    "new": "S4p",
+    "base": "S4p_nb",
+    "kpi": "water_used",
+    "mean_diff": -0.4,
+    "ci_lo": -1.08,
+    "ci_hi": 0.14024999999999638,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.3125,
+    "rank_biserial": -0.5238095238095238,
+    "cohen_dz": -0.12473941403797885,
+    "wins": 4,
+    "ties": 94,
+    "losses": 2
+   },
+   {
+    "new": "S4p",
+    "base": "S4p_nb",
+    "kpi": "travel_m",
+    "mean_diff": 963.6021638285533,
+    "ci_lo": 608.8072092059183,
+    "ci_hi": 1379.0482653568477,
+    "median_diff": 412.13203435596427,
+    "p_wilcoxon": 6.208816212102126e-11,
+    "rank_biserial": 0.9328671328671329,
+    "cohen_dz": 0.47001017937892464,
+    "wins": 2,
+    "ties": 35,
+    "losses": 63
+   },
+   {
+    "new": "S3p",
+    "base": "S3p_nb",
+    "kpi": "burned_ha",
+    "mean_diff": -10.41,
+    "ci_lo": -24.9815,
+    "ci_hi": -1.2,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.015625,
+    "rank_biserial": -1.0,
+    "cohen_dz": -0.1627517628012313,
+    "wins": 7,
+    "ties": 93,
+    "losses": 0
+   },
+   {
+    "new": "S3p",
+    "base": "S3p_nb",
+    "kpi": "containment_min",
+    "mean_diff": -5.7,
+    "ci_lo": -16.8,
+    "ci_hi": 0.0,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.25,
+    "rank_biserial": -1.0,
+    "cohen_dz": -0.11532368448688027,
+    "wins": 3,
+    "ties": 97,
+    "losses": 0
+   },
+   {
+    "new": "S3p",
+    "base": "S3p_nb",
+    "kpi": "water_used",
+    "mean_diff": -0.19,
+    "ci_lo": -0.64,
+    "ci_hi": 0.12,
+    "median_diff": 0.0,
+    "p_wilcoxon": 0.625,
+    "rank_biserial": -0.4,
+    "cohen_dz": -0.09483370785087157,
+    "wins": 2,
+    "ties": 96,
+    "losses": 2
+   },
+   {
+    "new": "S3p",
+    "base": "S3p_nb",
+    "kpi": "travel_m",
+    "mean_diff": 940.8549057834388,
+    "ci_lo": 642.9526800426996,
+    "ci_hi": 1308.2008182318236,
+    "median_diff": 391.4213562373094,
+    "p_wilcoxon": 3.248301042240366e-12,
+    "rank_biserial": 0.9864314789687924,
+    "cohen_dz": 0.5462102334887851,
+    "wins": 1,
+    "ties": 34,
+    "losses": 65
+   }
+  ],
+  "not_better": {
+   "S4p_vs_S1": [
+    {
+     "seed": 1006,
+     "S4p_ha": 13.0,
+     "S1_ha": 11.0
+    },
+    {
+     "seed": 1008,
+     "S4p_ha": 4.0,
+     "S1_ha": 3.0
+    },
+    {
+     "seed": 1036,
+     "S4p_ha": 4.0,
+     "S1_ha": 2.0
+    },
+    {
+     "seed": 1064,
+     "S4p_ha": 1014.0,
+     "S1_ha": 1001.0
+    },
+    {
+     "seed": 1065,
+     "S4p_ha": 1218.0,
+     "S1_ha": 1199.0
+    },
+    {
+     "seed": 1073,
+     "S4p_ha": 1197.0,
+     "S1_ha": 799.0
+    },
+    {
+     "seed": 1077,
+     "S4p_ha": 9.0,
+     "S1_ha": 8.0
+    },
+    {
+     "seed": 1094,
+     "S4p_ha": 17.0,
+     "S1_ha": 7.0
+    }
+   ],
+   "S4p_vs_S3p": [
+    {
+     "seed": 1001,
+     "S4p_ha": 17.0,
+     "S3p_ha": 9.0
+    },
+    {
+     "seed": 1006,
+     "S4p_ha": 13.0,
+     "S3p_ha": 7.0
+    },
+    {
+     "seed": 1016,
+     "S4p_ha": 60.0,
+     "S3p_ha": 52.0
+    },
+    {
+     "seed": 1018,
+     "S4p_ha": 13.0,
+     "S3p_ha": 11.0
+    },
+    {
+     "seed": 1024,
+     "S4p_ha": 263.0,
+     "S3p_ha": 93.0
+    },
+    {
+     "seed": 1025,
+     "S4p_ha": 35.0,
+     "S3p_ha": 20.0
+    },
+    {
+     "seed": 1039,
+     "S4p_ha": 16.0,
+     "S3p_ha": 15.0
+    },
+    {
+     "seed": 1042,
+     "S4p_ha": 11.0,
+     "S3p_ha": 8.0
+    },
+    {
+     "seed": 1055,
+     "S4p_ha": 10.0,
+     "S3p_ha": 9.0
+    },
+    {
+     "seed": 1060,
+     "S4p_ha": 539.0,
+     "S3p_ha": 527.0
+    },
+    {
+     "seed": 1061,
+     "S4p_ha": 11.0,
+     "S3p_ha": 8.0
+    },
+    {
+     "seed": 1069,
+     "S4p_ha": 26.0,
+     "S3p_ha": 13.0
+    },
+    {
+     "seed": 1088,
+     "S4p_ha": 19.0,
+     "S3p_ha": 17.0
+    },
+    {
+     "seed": 1090,
+     "S4p_ha": 27.0,
+     "S3p_ha": 21.0
+    },
+    {
+     "seed": 1096,
+     "S4p_ha": 71.0,
+     "S3p_ha": 51.0
+    },
+    {
+     "seed": 1097,
+     "S4p_ha": 28.0,
+     "S3p_ha": 24.0
+    }
+   ]
+  }
+ },
+ "adaptability": {
+  "base": {
+   "S0": {
+    "burned_ha": 565.8,
+    "containment_min": 878.5,
+    "contained_rate": 0.15,
+    "water_used": 0.0,
+    "travel_m": 0.0
+   },
+   "S1": {
+    "burned_ha": 159.75,
+    "containment_min": 362.0,
+    "contained_rate": 0.8,
+    "water_used": 75.2,
+    "travel_m": 28636.637431172898
+   },
+   "S3p": {
+    "burned_ha": 31.85,
+    "containment_min": 137.5,
+    "contained_rate": 0.95,
+    "water_used": 44.2,
+    "travel_m": 12534.255403194154
+   },
+   "S4p": {
+    "burned_ha": 9.55,
+    "containment_min": 85.5,
+    "contained_rate": 1.0,
+    "water_used": 23.05,
+    "travel_m": 5513.244225113894
+   }
+  },
+  "wind_shift": {
+   "S0": {
+    "burned_ha": 596.5,
+    "containment_min": 888.0,
+    "contained_rate": 0.1,
+    "water_used": 0.0,
+    "travel_m": 0.0
+   },
+   "S1": {
+    "burned_ha": 90.65,
+    "containment_min": 311.0,
+    "contained_rate": 0.85,
+    "water_used": 70.5,
+    "travel_m": 22428.95669792005
+   },
+   "S3p": {
+    "burned_ha": 13.6,
+    "containment_min": 103.5,
+    "contained_rate": 1.0,
+    "water_used": 30.35,
+    "travel_m": 7249.051583151328
+   },
+   "S4p": {
+    "burned_ha": 9.2,
+    "containment_min": 77.0,
+    "contained_rate": 1.0,
+    "water_used": 21.85,
+    "travel_m": 4697.975105768082
+   }
+  },
+  "wind_ramp": {
+   "S0": {
+    "burned_ha": 412.45,
+    "containment_min": 833.5,
+    "contained_rate": 0.3,
+    "water_used": 0.0,
+    "travel_m": 0.0
+   },
+   "S1": {
+    "burned_ha": 100.05,
+    "containment_min": 326.0,
+    "contained_rate": 0.95,
+    "water_used": 66.55,
+    "travel_m": 25056.408357960656
+   },
+   "S3p": {
+    "burned_ha": 18.25,
+    "containment_min": 105.0,
+    "contained_rate": 1.0,
+    "water_used": 30.5,
+    "travel_m": 7992.457787486989
+   },
+   "S4p": {
+    "burned_ha": 11.2,
+    "containment_min": 87.5,
+    "contained_rate": 1.0,
+    "water_used": 23.95,
+    "travel_m": 5791.320343559642
+   }
+  },
+  "moisture_drop": {
+   "S0": {
+    "burned_ha": 719.25,
+    "containment_min": 914.5,
+    "contained_rate": 0.05,
+    "water_used": 0.0,
+    "travel_m": 0.0
+   },
+   "S1": {
+    "burned_ha": 188.25,
+    "containment_min": 367.0,
+    "contained_rate": 0.8,
+    "water_used": 78.35,
+    "travel_m": 29134.53064998636
+   },
+   "S3p": {
+    "burned_ha": 43.2,
+    "containment_min": 139.0,
+    "contained_rate": 0.95,
+    "water_used": 45.1,
+    "travel_m": 13460.38238691624
+   },
+   "S4p": {
+    "burned_ha": 11.3,
+    "containment_min": 89.5,
+    "contained_rate": 1.0,
+    "water_used": 24.5,
+    "travel_m": 6229.518395093588
+   }
+  },
+  "gust": {
+   "S0": {
+    "burned_ha": 549.9,
+    "containment_min": 878.5,
+    "contained_rate": 0.15,
+    "water_used": 0.0,
+    "travel_m": 0.0
+   },
+   "S1": {
+    "burned_ha": 135.05,
+    "containment_min": 342.0,
+    "contained_rate": 0.9,
+    "water_used": 72.25,
+    "travel_m": 27416.12444565069
+   },
+   "S3p": {
+    "burned_ha": 15.05,
+    "containment_min": 101.5,
+    "contained_rate": 1.0,
+    "water_used": 30.1,
+    "travel_m": 7227.752160002218
+   },
+   "S4p": {
+    "burned_ha": 8.85,
+    "containment_min": 76.5,
+    "contained_rate": 1.0,
+    "water_used": 21.55,
+    "travel_m": 4535.695885154504
+   }
+  },
+  "fewer_units": {
+   "S0": {
+    "burned_ha": 565.8,
+    "containment_min": 878.5,
+    "contained_rate": 0.15,
+    "water_used": 0.0,
+    "travel_m": 0.0
+   },
+   "S1": {
+    "burned_ha": 204.3,
+    "containment_min": 425.0,
+    "contained_rate": 0.8,
+    "water_used": 62.8,
+    "travel_m": 20861.433611130073
+   },
+   "S3p": {
+    "burned_ha": 116.95,
+    "containment_min": 304.0,
+    "contained_rate": 0.85,
+    "water_used": 55.65,
+    "travel_m": 15442.99169341973
+   },
+   "S4p": {
+    "burned_ha": 68.0,
+    "containment_min": 255.0,
+    "contained_rate": 0.9,
+    "water_used": 46.35,
+    "travel_m": 12761.950929411163
+   }
+  }
+ },
+ "sensitivity": {
+  "reference (5 units)": {
+   "S1": {
+    "burned_ha": 117.6,
+    "containment_min": 246.5,
+    "contained_rate": 0.9,
+    "water_used": 50.1,
+    "travel_m": 18744.707422172272
+   },
+   "S3p": {
+    "burned_ha": 7.55,
+    "containment_min": 75.5,
+    "contained_rate": 1.0,
+    "water_used": 18.45,
+    "travel_m": 4358.061325481597
+   },
+   "S4p": {
+    "burned_ha": 8.25,
+    "containment_min": 73.0,
+    "contained_rate": 1.0,
+    "water_used": 19.35,
+    "travel_m": 4315.990257669732
+   }
+  },
+  "no helicopter (4 units)": {
+   "S1": {
+    "burned_ha": 169.45,
+    "containment_min": 388.5,
+    "contained_rate": 0.85,
+    "water_used": 62.2,
+    "travel_m": 21122.08332270463
+   },
+   "S3p": {
+    "burned_ha": 66.15,
+    "containment_min": 204.0,
+    "contained_rate": 0.95,
+    "water_used": 42.1,
+    "travel_m": 11351.757569573598
+   },
+   "S4p": {
+    "burned_ha": 78.15,
+    "containment_min": 209.5,
+    "contained_rate": 0.95,
+    "water_used": 40.25,
+    "travel_m": 11906.021638285525
+   }
+  },
+  "7 units": {
+   "S1": {
+    "burned_ha": 96.3,
+    "containment_min": 241.0,
+    "contained_rate": 0.9,
+    "water_used": 59.05,
+    "travel_m": 25666.383104791243
+   },
+   "S3p": {
+    "burned_ha": 7.55,
+    "containment_min": 75.5,
+    "contained_rate": 1.0,
+    "water_used": 18.45,
+    "travel_m": 4353.061325481597
+   },
+   "S4p": {
+    "burned_ha": 8.95,
+    "containment_min": 80.5,
+    "contained_rate": 1.0,
+    "water_used": 21.45,
+    "travel_m": 5236.467529817257
+   }
+  },
+  "9 units": {
+   "S1": {
+    "burned_ha": 97.4,
+    "containment_min": 236.0,
+    "contained_rate": 0.9,
+    "water_used": 65.95,
+    "travel_m": 33067.114703320425
+   },
+   "S3p": {
+    "burned_ha": 5.6,
+    "containment_min": 53.0,
+    "contained_rate": 1.0,
+    "water_used": 13.95,
+    "travel_m": 3859.005409571382
+   },
+   "S4p": {
+    "burned_ha": 5.8,
+    "containment_min": 52.5,
+    "contained_rate": 1.0,
+    "water_used": 14.25,
+    "travel_m": 3718.147545195113
+   }
+  },
+  "speed x0.5": {
+   "S1": {
+    "burned_ha": 142.0,
+    "containment_min": 334.0,
+    "contained_rate": 0.85,
+    "water_used": 55.85,
+    "travel_m": 12637.371567773476
+   },
+   "S3p": {
+    "burned_ha": 25.7,
+    "containment_min": 146.0,
+    "contained_rate": 1.0,
+    "water_used": 32.1,
+    "travel_m": 6460.7568516986
+   },
+   "S4p": {
+    "burned_ha": 26.4,
+    "containment_min": 159.5,
+    "contained_rate": 1.0,
+    "water_used": 36.0,
+    "travel_m": 6700.6706319850855
+   }
+  },
+  "speed x2": {
+   "S1": {
+    "burned_ha": 111.7,
+    "containment_min": 235.5,
+    "contained_rate": 0.9,
+    "water_used": 57.0,
+    "travel_m": 25268.342699720164
+   },
+   "S3p": {
+    "burned_ha": 4.35,
+    "containment_min": 40.0,
+    "contained_rate": 1.0,
+    "water_used": 11.25,
+    "travel_m": 4252.5588001646565
+   },
+   "S4p": {
+    "burned_ha": 4.45,
+    "containment_min": 43.0,
+    "contained_rate": 1.0,
+    "water_used": 11.55,
+    "travel_m": 4180.843071412119
+   }
+  },
+  "capacity x0.5": {
+   "S1": {
+    "burned_ha": 117.75,
+    "containment_min": 249.0,
+    "contained_rate": 0.9,
+    "water_used": 48.4,
+    "travel_m": 18786.2759646672
+   },
+   "S3p": {
+    "burned_ha": 8.85,
+    "containment_min": 84.5,
+    "contained_rate": 1.0,
+    "water_used": 21.0,
+    "travel_m": 5088.330444827409
+   },
+   "S4p": {
+    "burned_ha": 7.8,
+    "containment_min": 73.5,
+    "contained_rate": 1.0,
+    "water_used": 18.9,
+    "travel_m": 4260.132393293463
+   }
+  },
+  "capacity x2": {
+   "S1": {
+    "burned_ha": 116.35,
+    "containment_min": 241.5,
+    "contained_rate": 0.9,
+    "water_used": 50.8,
+    "travel_m": 18398.99674405362
+   },
+   "S3p": {
+    "burned_ha": 7.55,
+    "containment_min": 75.5,
+    "contained_rate": 1.0,
+    "water_used": 18.6,
+    "travel_m": 4358.061325481597
+   },
+   "S4p": {
+    "burned_ha": 8.25,
+    "containment_min": 73.0,
+    "contained_rate": 1.0,
+    "water_used": 19.35,
+    "travel_m": 4315.990257669732
+   }
+  },
+  "cooldown +2 steps": {
+   "S1": {
+    "burned_ha": 116.8,
+    "containment_min": 250.5,
+    "contained_rate": 0.9,
+    "water_used": 42.7,
+    "travel_m": 17542.51442127221
+   },
+   "S3p": {
+    "burned_ha": 9.0,
+    "containment_min": 96.0,
+    "contained_rate": 1.0,
+    "water_used": 21.9,
+    "travel_m": 4612.76695296637
+   },
+   "S4p": {
+    "burned_ha": 8.05,
+    "containment_min": 84.0,
+    "contained_rate": 1.0,
+    "water_used": 19.3,
+    "travel_m": 4440.695885154504
+   }
+  },
+  "weights: water x10": {
+   "S4p": {
+    "burned_ha": 7.6,
+    "containment_min": 68.5,
+    "contained_rate": 1.0,
+    "water_used": 18.6,
+    "travel_m": 4208.061325481597
+   }
+  },
+  "weights: travel x10": {
+   "S4p": {
+    "burned_ha": 8.2,
+    "containment_min": 76.5,
+    "contained_rate": 1.0,
+    "water_used": 20.4,
+    "travel_m": 4285.487732352791
+   }
+  },
+  "weights: active_cell x0.3": {
+   "S4p": {
+    "burned_ha": 8.65,
+    "containment_min": 77.0,
+    "contained_rate": 1.0,
+    "water_used": 20.4,
+    "travel_m": 4384.274528917194
+   }
+  },
+  "weights: active_cell x3": {
+   "S4p": {
+    "burned_ha": 8.25,
+    "containment_min": 73.0,
+    "contained_rate": 1.0,
+    "water_used": 19.35,
+    "travel_m": 4354.274528917194
+   }
+  }
+ }
+}

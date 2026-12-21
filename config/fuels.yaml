@@ -1,0 +1,21 @@
+# Fuel parameter table. Values are order-of-magnitude assumptions informed by
+# Rothermel/Anderson-type fuel models; none is calibrated to observed fires yet.
+# Every entry carries calibrated: false until reports/sim_calibration.json replaces it.
+global:
+  wind_a: 1.0          # phi_w = wind_a * U_mid^wind_b  (U_mid in m/s)
+  wind_b: 1.4
+  slope_k: 8.0          # phi_s = slope_k * tan(slope)^slope_p, tan capped at slope_tan_cap
+  slope_p: 2.0
+  slope_tan_cap: 1.0
+  lb_cap: 8.0           # cap on the length-to-breadth ratio of the fire ellipse
+  heat_kj_per_kg: 18000.0
+  ros_max_m_min: 80.0
+  moisture_tau_min: 60.0     # time-lag of dead fine fuel moisture
+  rain_saturation: 0.35      # moisture fraction reached under steady rain
+  rain_threshold_mm_h: 0.3
+fuels:
+  0: {name: non_fuel,  r0_m_min: 0.0, m_ext: 0.1,  burn_min: 1,   load_kg_m2: 0.0, wind_adj: 0.0, calibrated: false}
+  1: {name: grass,     r0_m_min: 4.0, m_ext: 0.15, burn_min: 20,  load_kg_m2: 0.3, wind_adj: 0.5, calibrated: false}
+  2: {name: shrub,     r0_m_min: 2.5, m_ext: 0.25, burn_min: 60,  load_kg_m2: 1.0, wind_adj: 0.35, calibrated: false}
+  3: {name: forest,    r0_m_min: 1.0, m_ext: 0.30, burn_min: 120, load_kg_m2: 2.5, wind_adj: 0.2, calibrated: false}
+  4: {name: cropland,  r0_m_min: 1.5, m_ext: 0.20, burn_min: 30,  load_kg_m2: 0.4, wind_adj: 0.4, calibrated: false}

@@ -1,0 +1,9 @@
+# Unit types. speed is in cost units per 10-minute step (1 = one cardinal cell on flat ground);
+# range is a Chebyshev radius in cells; buffer is the minimum distance (cells) kept from burning cells.
+# All values are assumptions for a simulated fleet, not field-validated figures.
+types:
+  crew:       {kind: ground, action: attack, speed: 3.0,  max_slope_tan: 0.7, tank: 12, capacity: 2, range: 2, cooldown: 1, refill: 2, water_per_cell: 2, buffer: 1}
+  engine:     {kind: ground, action: attack, speed: 5.0,  max_slope_tan: 0.5, tank: 40, capacity: 4, range: 3, cooldown: 1, refill: 2, water_per_cell: 3, buffer: 1}
+  dozer:      {kind: dozer,  action: break,  speed: 2.0,  max_slope_tan: 0.4, tank: 0,  capacity: 3, range: 1, cooldown: 1, refill: 0, water_per_cell: 0, buffer: 2}
+  helicopter: {kind: air,    action: attack, speed: 12.0, max_slope_tan: 99,  tank: 30, capacity: 9, range: 5, cooldown: 3, refill: 1, water_per_cell: 3, buffer: 0}
+default_fleet: {crew: 3, engine: 2, dozer: 1, helicopter: 1}

@@ -1,0 +1,82 @@
+[
+  {
+    "check": "C1 constants 64/100/10",
+    "ok": true,
+    "detail": "config/sim.yaml"
+  },
+  {
+    "check": "required documents exist",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "no TODO/placeholder/coming-soon in code or UI",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "UI labels synthetic data",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "no secrets in repo",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "web bundle has no external URLs",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "offline check (network blocked)",
+    "ok": true,
+    "detail": "offline-check OK: episode and API ran with network blocked; burned_ha = {'burned_ha': 1.0, 'value_burned': 1.04568424793"
+  },
+  {
+    "check": "EVALUATION.md newer than results.json",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "results lineage marked synthetic",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "main set: 100 distinct held-out seeds (1000-1099), all synthetic",
+    "ok": true,
+    "detail": "100 seeds"
+  },
+  {
+    "check": "axe report has no violations",
+    "ok": true,
+    "detail": "0 violations"
+  },
+  {
+    "check": "data_quality.json present",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "tabular models scored on held-out years after training years",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "tabular models compared with a baseline",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "image model reported with a location-only control",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "test suite passes",
+    "ok": true,
+    "detail": "42 passed, 17 warnings in 32.70s"
+  }
+]

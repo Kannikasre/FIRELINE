@@ -1,0 +1,10 @@
+# Weights of the containment objective (lower is better). Used by the predictive strategy (S4)
+# to rank candidate plans, and by the evaluation as the reported composite cost.
+burned_value: 1.0        # per unit of value in cells burned or burning
+active_cell: 3.0         # per cell still burning at the end of the horizon
+water: 0.05              # per unit of water used
+travel: 0.02             # per cell of travel
+safety_violation: 50.0   # per unit lost to the fire
+horizon_steps: 6
+rollouts: 6
+threat_weight_steps: 6.0 # Hungarian: a maximum-threat hotspot is worth this many steps of travel

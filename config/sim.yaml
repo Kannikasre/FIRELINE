@@ -1,0 +1,8 @@
+# Single source of truth for simulation constants (constraint C1).
+grid:
+  rows: 64
+  cols: 64
+  cell_size_m: 100
+time:
+  step_minutes: 10
+  episode_hours: 24

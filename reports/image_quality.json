@@ -1,0 +1,15 @@
+{
+ "images": 42850,
+ "truncated_files_decoded_partially": [
+  "train/nowildfire/-114.152378,51.027198.jpg",
+  "test/wildfire/-73.15884,46.38819.jpg"
+ ],
+ "counts": {
+  "train/nowildfire": 14500,
+  "train/wildfire": 15750,
+  "valid/nowildfire": 2820,
+  "valid/wildfire": 3480,
+  "test/nowildfire": 2820,
+  "test/wildfire": 3480
+ }
+}
