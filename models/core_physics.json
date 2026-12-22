@@ -1,0 +1,11 @@
+{
+ "kind": "physics",
+ "R0": 11.237969680589421,
+ "a": 1.0986143307074812,
+ "mx": 0.574238227766503,
+ "kw": 0.08280788766610206,
+ "ks": 1.6236452396183947,
+ "floor": 0.05,
+ "median_moisture": 0.277,
+ "units": "R in m/min; U along in m/s; slope in degrees"
+}

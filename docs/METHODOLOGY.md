@@ -41,3 +41,46 @@ The tests therefore assert what holds: an upper bound with no wind, spatial agre
 **Explanations.** Every assignment carries a reason, an ETA and rejected alternatives.
 
 **Risk.** `RiskModel.predict(env, sim, t)` has two implementations so far: uniform, and physics (burn probability from K no-response rollouts). No learned risk model exists yet.
+
+
+## Core simulator (Phase 2, 64x64, 100 m cells, 10-minute steps)
+**State.** Per ensemble member, the ignition step of every cell (-1 = never). Burning at step t means ignition <= t < ignition + burn_steps and not extinguished; affected means ignition <= t. Unburnable (rock, 206 cells) never ignites. Random numbers for step t come from `default_rng([seed, t])`, so strategies that differ only in suppression share random numbers.
+
+**Spread.** For every direction of the 8 neighbours, a per-edge probability p comes from the ignition model (features of the target cell, slope between the two cells' elevations over the exact 100 m or 141.4 m distance, wind component along the edge). A cell ignites with probability 1 - prod over burning neighbours (1 - p). The hazard multiplier k rescales p to 1 - (1 - p)^k (k = 1 reproduces the training step).
+
+**Physics-form engine.** R = R0 fuel^a (1 - m/mx) [(1 + kw U) (1 - e)/(1 - e cos psi) + ks tan(slope)], p = 1 - exp(-R dt / d), with the Anderson length-to-breadth ratio (mid-flame wind = 0.4 x 10 m wind) scaled by a calibrated gain. R0, a, mx, kw, ks are fitted on the transitions by maximum likelihood (the component-form fit; `kw` there is for the along-edge wind component, and is reused as the head-wind coefficient here, which is an approximation).
+
+**Minimum-travel-time reference.** Dijkstra with edge weight 1/p (mean waiting time). The automaton's mean arrival is expected to be earlier than this (the minimum of random times is below the minimum of means). Test: rank correlation above 0.95 and median ratio between 0.4 and 1.05.
+
+**Wind.** `wind_est.wind_schedule(scenario, cutoff)` keeps only packets with available_step <= cutoff, cleans them, and takes the median speed and circular-mean direction over stations in a 3-step window, carrying forward through gaps. Phase 3 replaces it with a spatial estimator with shift detection.
+
+**Orientation (checked, not assumed).** Four hypotheses (wind direction is the bearing the wind blows from or toward; row index grows north or south) were scored on CAL01 by Brier score. Compass "from" with rows increasing northward scored 0.130, against 0.175, 0.264 and 0.297 for the others; it is the one used.
+
+**Calibration.** Free parameters: k and burn_steps, grid of 7 x 5 values, objective = Brier(affected) + Brier(burning) over burnable cells, 40 members. Leave-one-checkpoint-out: parameters are chosen on four checkpoints and scored on the fifth with 100 fresh-seeded members. The same parameters were chosen in every fold (k = 0.85, burn_steps = 6), so the reported held-out numbers are not luck of one split; the final parameters fitted on all five are the same. Every forecast for checkpoint c uses only packets available by c.
+
+| Held-out mean over 5 checkpoints | affected AUC | affected Brier | burning AUC | burning Brier |
+|---|---|---|---|---|
+| Learned engine with estimated wind (main) | 0.980 | 0.043 | 0.921 | 0.051 |
+| Same, wind speed set to zero | 0.922 | 0.091 | 0.772 | 0.069 |
+| Physics form, component version | 0.965 | 0.072 | 0.853 | 0.065 |
+| Physics form, elliptical, calibrated (k, gain) | 0.963 | 0.064 | 0.866 | 0.062 |
+| Gradient-boosting engine | 0.976 | 0.051 | 0.904 | 0.056 |
+| Physics form, elliptical, textbook gain (uncalibrated) | 0.552 | 0.346 | 0.502 | 0.073 |
+| Ranking by distance to the ignition only | 0.940 | - | 0.664 | - |
+
+Expected affected area at the five checkpoints: 165, 565, 1190, 2053, 2904 cells against truth 170, 569, 1211, 2060, 2920 (within 3%). Expected burning cells run up to 14% high (233 vs 209 at step 30, 461 vs 404 at step 54).
+
+
+## Blackout state estimation (Phase 3)
+1. **Availability.** For a checkpoint c, `available_packets` returns only packets with `available_step <= c`. Every reader (thermal, weather, wind) filters before cleaning.
+2. **Wind.** A robust per-step circular mean of the available station readings, with an uncertainty that shrinks with the number of readings and grows while the last value is carried forward. A shift is flagged when the direction moves more than 45 degrees.
+3. **Prior.** 200 simulator runs from the Phase 2 engine with jittered wind, spread rate scale and burn duration, started from the known ignition, using the estimated wind to c and its last value after.
+4. **Observation model.** Per-source histograms of reading given state (unaffected, burning, burnt-out), learned from CAL01 truth at allowed checkpoints only; a burnt-out label needs a 12-step margin.
+5. **Fusion.** For each cell, each member's weight is a softmax of tau times the distance-weighted sum of log-likelihoods of nearby readings (Gaussian kernel). Cells with no reading nearby keep uniform weights, which gives the prior.
+6. **Constraints.** After fusion: affected never decreases, burning <= affected, new in 3 <= new in 6 <= 1 - affected, unburnable cells are zero.
+7. **Stacked correction.** A small gradient-boosting model refines the four probabilities from the fused and prior values, coverage radius and effective sample size, then constraints are re-applied. Trained on all CAL01 checkpoints for the blind scenarios; evaluated leave-one-checkpoint-out.
+Fusion settings (kernel length, tau, minimum effective sample size) were chosen inside each fold; every fold chose tau 2.5 and minimum ESS 50.
+
+
+## Agents and optimisation (Phase 4)
+Units (config/fleet.yaml) move over a terrain graph (slope limits, rock impassable, safety buffer from burning cells), act with capacity, cooldown and tank/refill, and are lost if their cell ignites. S1 sends every unit to its nearest burning cell. S3 ranks front hotspots by the value they endanger (sum over burning cells of next-step ignition probability times open value) and assigns attackers by the Hungarian algorithm; dozers build breaks 2-4 cells ahead of the top fronts. S4 builds five candidate S3/S1 plans, simulates each with the fleet model and a 20-member forecast ensemble (16 members under the current wind, 2+2 under a 130-degree shift after 2 steps) for 6 steps with the same random numbers for every candidate, scores expected value burned, active cells, water, travel and lost units (config/objective.yaml), applies a short local search that retargets single attackers, executes the best plan for one step and replans. In Blackout mode the same planners get the estimator's probabilities: ensemble members are sampled from them with a monotone coupling, units avoid cells with burning probability at least 0.10, and the thresholded variants use 0.5.

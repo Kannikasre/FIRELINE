@@ -1,0 +1,336 @@
+{
+ "note": "Wind-shift study: how fast the online wind estimate recovers after a shift, and what a shift costs the forecast.",
+ "reference": "hindsight estimate from all packets (no true wind exists)",
+ "scenarios": {
+  "CAL01": {
+   "detection": {
+    "scenario_id": "CAL01",
+    "threshold_deg": 45.0,
+    "shifts": [
+     {
+      "reference_onset_step": 22,
+      "first_cutoff_that_detects": 25,
+      "lag_steps": 3,
+      "lag_minutes": 30
+     },
+     {
+      "reference_onset_step": 45,
+      "first_cutoff_that_detects": 47,
+      "lag_steps": 2,
+      "lag_minutes": 20
+     }
+    ],
+    "note": "reference onsets come from all packets (offline); no ground-truth wind exists in the dataset"
+   },
+   "recovery": {
+    "22": [
+     {
+      "steps_after_onset": 0,
+      "dir_error_deg": 2.1179881536674543,
+      "reported_dir_sd_deg": 4.36033255612459,
+      "speed_error_ms": 0.2214500000000008
+     },
+     {
+      "steps_after_onset": 1,
+      "dir_error_deg": 3.0469590115584424,
+      "reported_dir_sd_deg": 3.6851536118399655,
+      "speed_error_ms": 0.10450000000000159
+     },
+     {
+      "steps_after_onset": 2,
+      "dir_error_deg": 5.858523954272158,
+      "reported_dir_sd_deg": 6.16644143732834,
+      "speed_error_ms": 0.08643888888888718
+     },
+     {
+      "steps_after_onset": 3,
+      "dir_error_deg": 3.9071632917662953,
+      "reported_dir_sd_deg": 5.629165124598852,
+      "speed_error_ms": 0.08643888888888718
+     },
+     {
+      "steps_after_onset": 4,
+      "dir_error_deg": 5.027347737032443,
+      "reported_dir_sd_deg": 5.352417793283448,
+      "speed_error_ms": 0.23657777777777866
+     },
+     {
+      "steps_after_onset": 6,
+      "dir_error_deg": 7.521880901890057,
+      "reported_dir_sd_deg": 5.52288865234941,
+      "speed_error_ms": 0.14481944444444572
+     }
+    ],
+    "45": [
+     {
+      "steps_after_onset": 0,
+      "dir_error_deg": 13.380623908034806,
+      "reported_dir_sd_deg": 6.16644143732834,
+      "speed_error_ms": 0.6798277777777777
+     },
+     {
+      "steps_after_onset": 1,
+      "dir_error_deg": 0.3510093790700637,
+      "reported_dir_sd_deg": 4.433765115527224,
+      "speed_error_ms": 0.8050916666666676
+     },
+     {
+      "steps_after_onset": 2,
+      "dir_error_deg": 1.2958454048575732,
+      "reported_dir_sd_deg": 3.6851536118399655,
+      "speed_error_ms": 0.5322055555555547
+     },
+     {
+      "steps_after_onset": 3,
+      "dir_error_deg": 0.1801136950388127,
+      "reported_dir_sd_deg": 6.339477095536915,
+      "speed_error_ms": 0.015983333333332794
+     },
+     {
+      "steps_after_onset": 4,
+      "dir_error_deg": 0.4006799350478616,
+      "reported_dir_sd_deg": 5.319024261681552,
+      "speed_error_ms": 0.015983333333332794
+     },
+     {
+      "steps_after_onset": 6,
+      "dir_error_deg": 6.577465758114897,
+      "reported_dir_sd_deg": 5.211594217292276,
+      "speed_error_ms": 0.021502777777778093
+     }
+    ]
+   }
+  },
+  "BLIND01": {
+   "detection": {
+    "scenario_id": "BLIND01",
+    "threshold_deg": 45.0,
+    "shifts": [
+     {
+      "reference_onset_step": 27,
+      "first_cutoff_that_detects": 28,
+      "lag_steps": 1,
+      "lag_minutes": 10
+     },
+     {
+      "reference_onset_step": 51,
+      "first_cutoff_that_detects": 52,
+      "lag_steps": 1,
+      "lag_minutes": 10
+     }
+    ],
+    "note": "reference onsets come from all packets (offline); no ground-truth wind exists in the dataset"
+   },
+   "recovery": {
+    "27": [
+     {
+      "steps_after_onset": 0,
+      "dir_error_deg": 1.874099717803773,
+      "reported_dir_sd_deg": 7.170193619175318,
+      "speed_error_ms": 0.6664861111111122
+     },
+     {
+      "steps_after_onset": 1,
+      "dir_error_deg": 1.986147305716571,
+      "reported_dir_sd_deg": 5.344346781437085,
+      "speed_error_ms": 0.3695277777777779
+     },
+     {
+      "steps_after_onset": 2,
+      "dir_error_deg": 2.8473290968117055,
+      "reported_dir_sd_deg": 4.394554960768756,
+      "speed_error_ms": 0.3695277777777779
+     },
+     {
+      "steps_after_onset": 3,
+      "dir_error_deg": 4.935168848637517,
+      "reported_dir_sd_deg": 6.125232308719093,
+      "speed_error_ms": 0.08603055555555628
+     },
+     {
+      "steps_after_onset": 4,
+      "dir_error_deg": 0.9112864012898285,
+      "reported_dir_sd_deg": 5.71841196592224,
+      "speed_error_ms": 0.08603055555555628
+     },
+     {
+      "steps_after_onset": 6,
+      "dir_error_deg": 2.1901302798400764,
+      "reported_dir_sd_deg": 9.327439975988522,
+      "speed_error_ms": 0.8789888888888875
+     }
+    ],
+    "51": [
+     {
+      "steps_after_onset": 0,
+      "dir_error_deg": 6.822245242278399,
+      "reported_dir_sd_deg": 6.894291116568838,
+      "speed_error_ms": 0.6455416666666682
+     },
+     {
+      "steps_after_onset": 1,
+      "dir_error_deg": 0.7310307459014211,
+      "reported_dir_sd_deg": 4.026178394939073,
+      "speed_error_ms": 0.0005972222222219159
+     },
+     {
+      "steps_after_onset": 2,
+      "dir_error_deg": 2.920088203339674,
+      "reported_dir_sd_deg": 3.447145558284419,
+      "speed_error_ms": 0.0005972222222219159
+     },
+     {
+      "steps_after_onset": 3,
+      "dir_error_deg": 8.978520665274544,
+      "reported_dir_sd_deg": 4.473606810475954,
+      "speed_error_ms": 0.28800000000000026
+     },
+     {
+      "steps_after_onset": 4,
+      "dir_error_deg": 3.181831536423857,
+      "reported_dir_sd_deg": 3.6851536118399655,
+      "speed_error_ms": 0.18924999999999947
+     },
+     {
+      "steps_after_onset": 6,
+      "dir_error_deg": 2.3035341199641266,
+      "reported_dir_sd_deg": 5.211594217292276,
+      "speed_error_ms": 0.18348611111111168
+     }
+    ]
+   }
+  },
+  "BLIND02": {
+   "detection": {
+    "scenario_id": "BLIND02",
+    "threshold_deg": 45.0,
+    "shifts": [
+     {
+      "reference_onset_step": 21,
+      "first_cutoff_that_detects": 22,
+      "lag_steps": 1,
+      "lag_minutes": 10
+     },
+     {
+      "reference_onset_step": 45,
+      "first_cutoff_that_detects": 46,
+      "lag_steps": 1,
+      "lag_minutes": 10
+     }
+    ],
+    "note": "reference onsets come from all packets (offline); no ground-truth wind exists in the dataset"
+   },
+   "recovery": {
+    "21": [
+     {
+      "steps_after_onset": 0,
+      "dir_error_deg": 3.1633293088179357,
+      "reported_dir_sd_deg": 5.8794712192663905,
+      "speed_error_ms": 0.5757888888888889
+     },
+     {
+      "steps_after_onset": 1,
+      "dir_error_deg": 2.4850707254486792,
+      "reported_dir_sd_deg": 5.4520305315252795,
+      "speed_error_ms": 0.02099444444444387
+     },
+     {
+      "steps_after_onset": 2,
+      "dir_error_deg": 1.6608683026194058,
+      "reported_dir_sd_deg": 4.826798177793682,
+      "speed_error_ms": 0.04198888888888774
+     },
+     {
+      "steps_after_onset": 3,
+      "dir_error_deg": 7.192107269245582,
+      "reported_dir_sd_deg": 9.703332280874468,
+      "speed_error_ms": 0.20669999999999789
+     },
+     {
+      "steps_after_onset": 4,
+      "dir_error_deg": 4.623040237690361,
+      "reported_dir_sd_deg": 6.983102738572079,
+      "speed_error_ms": 0.4522499999999994
+     },
+     {
+      "steps_after_onset": 6,
+      "dir_error_deg": 1.757205661317414,
+      "reported_dir_sd_deg": 6.6980996956784065,
+      "speed_error_ms": 0.0
+     }
+    ],
+    "45": [
+     {
+      "steps_after_onset": 0,
+      "dir_error_deg": 1.1275019255727727,
+      "reported_dir_sd_deg": 5.034878350069642,
+      "speed_error_ms": 0.05990000000000073
+     },
+     {
+      "steps_after_onset": 1,
+      "dir_error_deg": 0.2240094032984814,
+      "reported_dir_sd_deg": 3.824264635194589,
+      "speed_error_ms": 0.011933333333333351
+     },
+     {
+      "steps_after_onset": 2,
+      "dir_error_deg": 2.770009100294544,
+      "reported_dir_sd_deg": 3.3945142911361077,
+      "speed_error_ms": 0.1782444444444451
+     },
+     {
+      "steps_after_onset": 3,
+      "dir_error_deg": 0.5140234862218733,
+      "reported_dir_sd_deg": 6.817236067502616,
+      "speed_error_ms": 0.14836111111111094
+     },
+     {
+      "steps_after_onset": 4,
+      "dir_error_deg": 1.1424375925651304,
+      "reported_dir_sd_deg": 4.255248859601852,
+      "speed_error_ms": 0.28099444444444366
+     },
+     {
+      "steps_after_onset": 6,
+      "dir_error_deg": 0.667470623253422,
+      "reported_dir_sd_deg": 7.0636187311870495,
+      "speed_error_ms": 0.3774638888888884
+     }
+    ]
+   }
+  }
+ },
+ "cal01_per_checkpoint_scores": [
+  {
+   "checkpoint": 18,
+   "wind_shift_in_next_6_steps": true,
+   "fused_brier_sum": 0.0601,
+   "prior_brier_sum": 0.0597
+  },
+  {
+   "checkpoint": 30,
+   "wind_shift_in_next_6_steps": false,
+   "fused_brier_sum": 0.117,
+   "prior_brier_sum": 0.1216
+  },
+  {
+   "checkpoint": 42,
+   "wind_shift_in_next_6_steps": true,
+   "fused_brier_sum": 0.2112,
+   "prior_brier_sum": 0.2258
+  },
+  {
+   "checkpoint": 54,
+   "wind_shift_in_next_6_steps": false,
+   "fused_brier_sum": 0.2664,
+   "prior_brier_sum": 0.281
+  },
+  {
+   "checkpoint": 66,
+   "wind_shift_in_next_6_steps": false,
+   "fused_brier_sum": 0.2451,
+   "prior_brier_sum": 0.2722
+  }
+ ],
+ "cal01_per_checkpoint_note": "CAL01 shifts begin near steps 22 and 45, so the 18 and 42 checkpoints have a shift inside the forecast horizon. Five checkpoints on one scenario: descriptive, not a significance test."
+}

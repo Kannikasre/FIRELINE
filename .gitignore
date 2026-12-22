@@ -13,3 +13,6 @@ wildfire datasets/
 .pytest_cache/
 .env.*
 !.env.example
+
+data/store/
+data/cache/

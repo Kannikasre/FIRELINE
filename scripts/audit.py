@@ -25,7 +25,7 @@ def files(globs, skip=()):
 
 
 # 1 constants
-import yaml  # noqa: E402
+import yaml
 
 c = yaml.safe_load((ROOT / "config/sim.yaml").read_text())
 flat = json.dumps(c)
@@ -39,7 +39,7 @@ missing = [n for n in need if not (ROOT / n).exists()]
 check("required documents exist", not missing, ", ".join(missing))
 
 # 3 placeholder language
-bad = re.compile(r"\b(TODO|FIXME|XXX|coming soon|lorem ipsum|placeholder text)\b", re.I)
+bad = re.compile(r"\b(TODO|FIXME|XXX|coming soon|lorem ipsum|placeholder text)\b", re.IGNORECASE)
 hits = []
 for p in files(["src/**/*.py", "scripts/*.py", "web/src/**/*.ts", "web/src/**/*.tsx", "web/src/**/*.css", "web/index.html"], skip=("audit.py",)):
     for i, line in enumerate(p.read_text(encoding="utf8", errors="ignore").splitlines(), 1):

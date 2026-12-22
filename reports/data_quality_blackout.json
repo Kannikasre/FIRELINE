@@ -1,0 +1,665 @@
+{
+ "Terrain (core)": {
+  "file": "core_reference/terrain.csv",
+  "role": "terrain",
+  "rows_before": 4186,
+  "rows_after": 4096,
+  "quality_before": 97.2,
+  "quality_after": 100.0,
+  "missing_before": 134,
+  "missing_after": 0,
+  "sentinels_before": 71,
+  "sentinels_after": 0,
+  "impossible_before": 0,
+  "impossible_after": 0,
+  "duplicates_before": 90,
+  "duplicates_after": 0,
+  "fixes": [
+   {
+    "step": "invalidate_sentinels",
+    "field": "fuel_density",
+    "action": "sentinel_to_missing",
+    "n": 71,
+    "detail": "values [-999.0]"
+   },
+   {
+    "step": "deduplicate",
+    "field": "*",
+    "action": "exact_duplicate_rows_removed",
+    "n": 90,
+    "detail": ""
+   },
+   {
+    "step": "normalise_units",
+    "field": "elevation",
+    "action": "converted_to_m",
+    "n": 180,
+    "detail": "from {'ft': 180}"
+   },
+   {
+    "step": "impute",
+    "field": "fuel_density",
+    "action": "spatial_neighbour_mean",
+    "n": 70,
+    "detail": "3x3 mean, >= 3 neighbours, up to 2 passes"
+   },
+   {
+    "step": "impute",
+    "field": "fuel_moisture",
+    "action": "spatial_neighbour_mean",
+    "n": 130,
+    "detail": "3x3 mean, >= 3 neighbours, up to 2 passes"
+   },
+   {
+    "step": "resample_grid",
+    "field": "*",
+    "action": "layers_built",
+    "n": 7,
+    "detail": "mean per 100 m cell; 4096 rows placed, 0 without a valid cell"
+   }
+  ],
+  "step_seconds": [
+   {
+    "step": "invalidate_sentinels",
+    "rows_before": 4186,
+    "rows_after": 4186,
+    "events": 1,
+    "seconds": 0.0053
+   },
+   {
+    "step": "deduplicate",
+    "rows_before": 4186,
+    "rows_after": 4096,
+    "events": 1,
+    "seconds": 0.0025
+   },
+   {
+    "step": "normalise_units",
+    "rows_before": 4096,
+    "rows_after": 4096,
+    "events": 1,
+    "seconds": 0.0044
+   },
+   {
+    "step": "fix_angles",
+    "rows_before": 4096,
+    "rows_after": 4096,
+    "events": 0,
+    "seconds": 0.0
+   },
+   {
+    "step": "range_check",
+    "rows_before": 4096,
+    "rows_after": 4096,
+    "events": 0,
+    "seconds": 0.0011
+   },
+   {
+    "step": "impute",
+    "rows_before": 4096,
+    "rows_after": 4096,
+    "events": 2,
+    "seconds": 0.0105
+   },
+   {
+    "step": "resample_grid",
+    "rows_before": 4096,
+    "rows_after": 4096,
+    "events": 1,
+    "seconds": 0.2886
+   }
+  ]
+ },
+ "Reference weather (core)": {
+  "file": "core_reference/weather.csv",
+  "role": "weather",
+  "rows_before": 1571,
+  "rows_after": 1536,
+  "quality_before": 97.2,
+  "quality_after": 99.9,
+  "missing_before": 75,
+  "missing_after": 8,
+  "sentinels_before": 0,
+  "sentinels_after": 0,
+  "impossible_before": 0,
+  "impossible_after": 0,
+  "duplicates_before": 35,
+  "duplicates_after": 0,
+  "fixes": [
+   {
+    "step": "deduplicate",
+    "field": "*",
+    "action": "exact_duplicate_rows_removed",
+    "n": 35,
+    "detail": ""
+   },
+   {
+    "step": "normalise_units",
+    "field": "wind_speed",
+    "action": "converted_to_m_per_s",
+    "n": 794,
+    "detail": "from {'km/h': 794}"
+   },
+   {
+    "step": "impute",
+    "field": "wind_speed",
+    "action": "temporal_linear",
+    "n": 67,
+    "detail": "per station_id, gaps of up to 2 samples, interior only"
+   },
+   {
+    "step": "impute",
+    "field": "wind_speed",
+    "action": "left_missing",
+    "n": 8,
+    "detail": "gap larger than limit"
+   }
+  ],
+  "step_seconds": [
+   {
+    "step": "invalidate_sentinels",
+    "rows_before": 1571,
+    "rows_after": 1571,
+    "events": 0,
+    "seconds": 0.0009
+   },
+   {
+    "step": "deduplicate",
+    "rows_before": 1571,
+    "rows_after": 1536,
+    "events": 1,
+    "seconds": 0.0014
+   },
+   {
+    "step": "normalise_units",
+    "rows_before": 1536,
+    "rows_after": 1536,
+    "events": 1,
+    "seconds": 0.0032
+   },
+   {
+    "step": "fix_angles",
+    "rows_before": 1536,
+    "rows_after": 1536,
+    "events": 0,
+    "seconds": 0.0004
+   },
+   {
+    "step": "range_check",
+    "rows_before": 1536,
+    "rows_after": 1536,
+    "events": 0,
+    "seconds": 0.0012
+   },
+   {
+    "step": "impute",
+    "rows_before": 1536,
+    "rows_after": 1536,
+    "events": 2,
+    "seconds": 0.0706
+   }
+  ]
+ },
+ "Ignition transitions (core)": {
+  "file": "core_reference/historical_transitions.csv",
+  "role": "transitions",
+  "rows_before": 12120,
+  "rows_after": 12000,
+  "quality_before": 98.7,
+  "quality_after": 100.0,
+  "missing_before": 303,
+  "missing_after": 0,
+  "sentinels_before": 0,
+  "sentinels_after": 0,
+  "impossible_before": 0,
+  "impossible_after": 0,
+  "duplicates_before": 120,
+  "duplicates_after": 0,
+  "fixes": [
+   {
+    "step": "deduplicate",
+    "field": "*",
+    "action": "exact_duplicate_rows_removed",
+    "n": 120,
+    "detail": ""
+   },
+   {
+    "step": "impute",
+    "field": "fuel_moisture",
+    "action": "median",
+    "n": 300,
+    "detail": "by all rows; flag value 2 (larger gap, lower trust)"
+   }
+  ],
+  "step_seconds": [
+   {
+    "step": "invalidate_sentinels",
+    "rows_before": 12120,
+    "rows_after": 12120,
+    "events": 0,
+    "seconds": 0.002
+   },
+   {
+    "step": "deduplicate",
+    "rows_before": 12120,
+    "rows_after": 12000,
+    "events": 1,
+    "seconds": 0.0022
+   },
+   {
+    "step": "normalise_units",
+    "rows_before": 12000,
+    "rows_after": 12000,
+    "events": 0,
+    "seconds": 0.0
+   },
+   {
+    "step": "fix_angles",
+    "rows_before": 12000,
+    "rows_after": 12000,
+    "events": 0,
+    "seconds": 0.0
+   },
+   {
+    "step": "range_check",
+    "rows_before": 12000,
+    "rows_after": 12000,
+    "events": 0,
+    "seconds": 0.0016
+   },
+   {
+    "step": "impute",
+    "rows_before": 12000,
+    "rows_after": 12000,
+    "events": 1,
+    "seconds": 0.0025
+   }
+  ]
+ },
+ "Firefighting units (core)": {
+  "file": "core_reference/resources.csv",
+  "role": "resources",
+  "rows_before": 6,
+  "rows_after": 6,
+  "quality_before": 100.0,
+  "quality_after": 100.0,
+  "missing_before": 0,
+  "missing_after": 0,
+  "sentinels_before": 0,
+  "sentinels_after": 0,
+  "impossible_before": 0,
+  "impossible_after": 0,
+  "duplicates_before": 0,
+  "duplicates_after": 0,
+  "fixes": [],
+  "step_seconds": [
+   {
+    "step": "invalidate_sentinels",
+    "rows_before": 6,
+    "rows_after": 6,
+    "events": 0,
+    "seconds": 0.0003
+   },
+   {
+    "step": "deduplicate",
+    "rows_before": 6,
+    "rows_after": 6,
+    "events": 0,
+    "seconds": 0.0003
+   },
+   {
+    "step": "normalise_units",
+    "rows_before": 6,
+    "rows_after": 6,
+    "events": 0,
+    "seconds": 0.0
+   },
+   {
+    "step": "fix_angles",
+    "rows_before": 6,
+    "rows_after": 6,
+    "events": 0,
+    "seconds": 0.0
+   },
+   {
+    "step": "range_check",
+    "rows_before": 6,
+    "rows_after": 6,
+    "events": 0,
+    "seconds": 0.0008
+   },
+   {
+    "step": "impute",
+    "rows_before": 6,
+    "rows_after": 6,
+    "events": 0,
+    "seconds": 0.0001
+   }
+  ]
+ },
+ "Thermal packets (Blackout)": {
+  "file": "thermal_packets.csv",
+  "role": "thermal",
+  "rows_before": 60533,
+  "rows_after": 59179,
+  "quality_before": 96.9,
+  "quality_after": 99.1,
+  "missing_before": 1977,
+  "missing_after": 5012,
+  "sentinels_before": 2102,
+  "sentinels_after": 0,
+  "impossible_before": 717,
+  "impossible_after": 0,
+  "duplicates_before": 1354,
+  "duplicates_after": 0,
+  "fixes": [
+   {
+    "step": "invalidate_sentinels",
+    "field": "thermal_value",
+    "action": "sentinel_to_missing",
+    "n": 2102,
+    "detail": "values [-999.0]"
+   },
+   {
+    "step": "deduplicate",
+    "field": "*",
+    "action": "exact_duplicate_rows_removed",
+    "n": 1354,
+    "detail": ""
+   },
+   {
+    "step": "normalise_units",
+    "field": "thermal_value",
+    "action": "converted_to_fraction",
+    "n": 27162,
+    "detail": "from {'pct': 27162}"
+   },
+   {
+    "step": "range_check",
+    "field": "thermal_value",
+    "action": "out_of_range_to_missing",
+    "n": 1040,
+    "detail": "valid 0..1 frac"
+   }
+  ],
+  "step_seconds": [
+   {
+    "step": "invalidate_sentinels",
+    "rows_before": 60533,
+    "rows_after": 60533,
+    "events": 1,
+    "seconds": 0.0047
+   },
+   {
+    "step": "deduplicate",
+    "rows_before": 60533,
+    "rows_after": 59179,
+    "events": 1,
+    "seconds": 0.0442
+   },
+   {
+    "step": "normalise_units",
+    "rows_before": 59179,
+    "rows_after": 59179,
+    "events": 1,
+    "seconds": 0.0461
+   },
+   {
+    "step": "fix_angles",
+    "rows_before": 59179,
+    "rows_after": 59179,
+    "events": 0,
+    "seconds": 0.0
+   },
+   {
+    "step": "range_check",
+    "rows_before": 59179,
+    "rows_after": 59179,
+    "events": 1,
+    "seconds": 0.0027
+   }
+  ]
+ },
+ "Weather packets (Blackout)": {
+  "file": "weather_packets.csv",
+  "role": "weather",
+  "rows_before": 4087,
+  "rows_after": 3916,
+  "quality_before": 93.3,
+  "quality_after": 99.7,
+  "missing_before": 721,
+  "missing_after": 181,
+  "sentinels_before": 234,
+  "sentinels_after": 0,
+  "impossible_before": 300,
+  "impossible_after": 0,
+  "duplicates_before": 171,
+  "duplicates_after": 0,
+  "fixes": [
+   {
+    "step": "invalidate_sentinels",
+    "field": "wind_speed",
+    "action": "sentinel_to_missing",
+    "n": 54,
+    "detail": "values [-999.0]"
+   },
+   {
+    "step": "invalidate_sentinels",
+    "field": "wind_from_deg",
+    "action": "sentinel_to_missing",
+    "n": 58,
+    "detail": "values [-999.0]"
+   },
+   {
+    "step": "invalidate_sentinels",
+    "field": "temp_c",
+    "action": "sentinel_to_missing",
+    "n": 59,
+    "detail": "values [-999.0]"
+   },
+   {
+    "step": "invalidate_sentinels",
+    "field": "humidity_pct",
+    "action": "sentinel_to_missing",
+    "n": 63,
+    "detail": "values [-999.0]"
+   },
+   {
+    "step": "deduplicate",
+    "field": "*",
+    "action": "exact_duplicate_rows_removed",
+    "n": 171,
+    "detail": ""
+   },
+   {
+    "step": "normalise_units",
+    "field": "wind_speed",
+    "action": "converted_to_m_per_s",
+    "n": 1972,
+    "detail": "from {'km/h': 1972}"
+   },
+   {
+    "step": "fix_angles",
+    "field": "wind_from_deg",
+    "action": "impossible_to_missing",
+    "n": 129,
+    "detail": "outside 0..360"
+   },
+   {
+    "step": "range_check",
+    "field": "wind_speed",
+    "action": "out_of_range_to_missing",
+    "n": 84,
+    "detail": "valid 0..70 m/s"
+   },
+   {
+    "step": "range_check",
+    "field": "humidity_pct",
+    "action": "out_of_range_to_missing",
+    "n": 95,
+    "detail": "valid 0..100 %"
+   },
+   {
+    "step": "impute",
+    "field": "wind_speed",
+    "action": "temporal_linear",
+    "n": 272,
+    "detail": "per station_id per scenario, gaps of up to 2 samples, interior only"
+   },
+   {
+    "step": "impute",
+    "field": "wind_speed",
+    "action": "left_missing",
+    "n": 41,
+    "detail": "gap larger than limit"
+   },
+   {
+    "step": "impute",
+    "field": "wind_from_deg",
+    "action": "temporal_linear",
+    "n": 283,
+    "detail": "per station_id per scenario, gaps of up to 2 samples, interior only"
+   },
+   {
+    "step": "impute",
+    "field": "wind_from_deg",
+    "action": "left_missing",
+    "n": 60,
+    "detail": "gap larger than limit"
+   },
+   {
+    "step": "impute",
+    "field": "temp_c",
+    "action": "temporal_linear",
+    "n": 202,
+    "detail": "per station_id per scenario, gaps of up to 2 samples, interior only"
+   },
+   {
+    "step": "impute",
+    "field": "temp_c",
+    "action": "left_missing",
+    "n": 46,
+    "detail": "gap larger than limit"
+   },
+   {
+    "step": "impute",
+    "field": "humidity_pct",
+    "action": "temporal_linear",
+    "n": 281,
+    "detail": "per station_id per scenario, gaps of up to 2 samples, interior only"
+   },
+   {
+    "step": "impute",
+    "field": "humidity_pct",
+    "action": "left_missing",
+    "n": 34,
+    "detail": "gap larger than limit"
+   }
+  ],
+  "step_seconds": [
+   {
+    "step": "invalidate_sentinels",
+    "rows_before": 4087,
+    "rows_after": 4087,
+    "events": 4,
+    "seconds": 0.0055
+   },
+   {
+    "step": "deduplicate",
+    "rows_before": 4087,
+    "rows_after": 3916,
+    "events": 1,
+    "seconds": 0.0036
+   },
+   {
+    "step": "normalise_units",
+    "rows_before": 3916,
+    "rows_after": 3916,
+    "events": 1,
+    "seconds": 0.0049
+   },
+   {
+    "step": "fix_angles",
+    "rows_before": 3916,
+    "rows_after": 3916,
+    "events": 1,
+    "seconds": 0.0011
+   },
+   {
+    "step": "range_check",
+    "rows_before": 3916,
+    "rows_after": 3916,
+    "events": 2,
+    "seconds": 0.0032
+   },
+   {
+    "step": "impute",
+    "rows_before": 3916,
+    "rows_after": 3916,
+    "events": 8,
+    "seconds": 1.3092
+   }
+  ]
+ },
+ "CAL01 ground truth": {
+  "file": "calibration_truth.csv",
+  "role": "truth",
+  "rows_before": 20480,
+  "rows_after": 20480,
+  "quality_before": 100.0,
+  "quality_after": 100.0,
+  "missing_before": 0,
+  "missing_after": 0,
+  "sentinels_before": 0,
+  "sentinels_after": 0,
+  "impossible_before": 0,
+  "impossible_after": 0,
+  "duplicates_before": 0,
+  "duplicates_after": 0,
+  "fixes": [],
+  "step_seconds": [
+   {
+    "step": "invalidate_sentinels",
+    "rows_before": 20480,
+    "rows_after": 20480,
+    "events": 0,
+    "seconds": 0.0012
+   },
+   {
+    "step": "deduplicate",
+    "rows_before": 20480,
+    "rows_after": 20480,
+    "events": 0,
+    "seconds": 0.0049
+   },
+   {
+    "step": "normalise_units",
+    "rows_before": 20480,
+    "rows_after": 20480,
+    "events": 0,
+    "seconds": 0.0
+   },
+   {
+    "step": "fix_angles",
+    "rows_before": 20480,
+    "rows_after": 20480,
+    "events": 0,
+    "seconds": 0.0
+   },
+   {
+    "step": "range_check",
+    "rows_before": 20480,
+    "rows_after": 20480,
+    "events": 0,
+    "seconds": 0.0016
+   },
+   {
+    "step": "impute",
+    "rows_before": 20480,
+    "rows_after": 20480,
+    "events": 0,
+    "seconds": 0.017
+   }
+  ]
+ }
+}

@@ -3,19 +3,25 @@ import { NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { BarChart3, CircleHelp, Database, Flame, LineChart, Moon, SlidersHorizontal, Sun, TrendingUp } from "lucide-react";
 import { AppProvider, useApp } from "./state/ScenarioContext";
 import { SyntheticBadge, clock } from "./components/ui";
-import { DataPage } from "./pages/DataPage";
+import { DataLabPage } from "./pages/DataLabPage";
 import { ScenarioPage } from "./pages/ScenarioPage";
 import { ForecastPage } from "./pages/ForecastPage";
 import { OperatePage } from "./pages/OperatePage";
 import { ComparePage } from "./pages/ComparePage";
 import { ModelPage } from "./pages/ModelPage";
+import { CommandPage } from "./pages/CommandPage";
+import { BlackoutPage } from "./pages/BlackoutPage";
+import { EvaluatePage } from "./pages/EvaluatePage";
 
 const NAV = [
+  { to: "/command", label: "Command", icon: Flame },
+  { to: "/blackout", label: "Blackout", icon: Moon },
+  { to: "/evaluate", label: "Evaluate", icon: BarChart3 },
   { to: "/data", label: "Data", icon: Database },
-  { to: "/scenario", label: "Scenario", icon: SlidersHorizontal },
-  { to: "/forecast", label: "Forecast", icon: TrendingUp },
-  { to: "/operate", label: "Operate", icon: Flame },
-  { to: "/compare", label: "Compare", icon: BarChart3 },
+  { to: "/scenario", label: "Legacy: Scenario", icon: SlidersHorizontal },
+  { to: "/forecast", label: "Legacy: Forecast", icon: TrendingUp },
+  { to: "/operate", label: "Legacy: Operate", icon: Flame },
+  { to: "/compare", label: "Legacy: Compare", icon: BarChart3 },
   { to: "/model", label: "Model", icon: LineChart },
 ];
 
@@ -40,7 +46,9 @@ function Shell() {
     <div className="shell">
       <header className="topbar">
         <div className="brand"><Flame size={18} aria-hidden="true" />Fireline</div>
-        {loc.pathname === "/model" ? (
+        {["/command", "/blackout", "/evaluate", "/data", "/"].includes(loc.pathname) ? (
+          <div className="ctx" aria-label="Data context"><span><strong>Core terrain: real 64×64 dataset grid, 100 m cells, 10-minute steps</strong></span><span>units, ignitions and asset values are assumptions</span></div>
+        ) : loc.pathname === "/model" ? (
           <div className="ctx" aria-label="Data context"><span><strong>Real records (FPA-FOD, satellite tiles)</strong></span><span>not connected to the synthetic simulator</span></div>
         ) : (
         <div className="ctx" aria-label="Scenario context">
@@ -69,8 +77,11 @@ function Shell() {
       </nav>
       <main className="main" id="main">
         <Routes>
-          <Route path="/" element={<OperatePage />} />
-          <Route path="/data" element={<DataPage />} />
+          <Route path="/" element={<CommandPage />} />
+          <Route path="/command" element={<CommandPage />} />
+          <Route path="/blackout" element={<BlackoutPage />} />
+          <Route path="/evaluate" element={<EvaluatePage />} />
+          <Route path="/data" element={<DataLabPage />} />
           <Route path="/scenario" element={<ScenarioPage />} />
           <Route path="/forecast" element={<ForecastPage />} />
           <Route path="/operate" element={<OperatePage />} />

@@ -1,18 +1,21 @@
 # API
 
-FastAPI app `fireline.api.app:app`. Interactive schema at `/docs` while running. Array fields (elevation, fuel, frames and so on) are base64-encoded typed arrays; the UI decodes them in `web/src/lib/decode.ts`.
+Interactive docs (OpenAPI): `/docs` when the server runs. Data page endpoints (all under `/api/data`):
 
-| Method and path | Purpose |
-|---|---|
-| `GET /api/meta` | constants (64, 100 m, 10 min), strategies, fleet unit specs |
-| `POST /api/scenario` | build and validate a scenario (seed, wind, humidity, ignitions, fleet, events); returns terrain layers and weather |
-| `POST /api/run` | start a background run (202 with job id) |
-| `GET /api/run/{job_id}` | poll a run; result holds per-frame states, units, series and KPIs |
-| `POST /api/forecast?rollouts=` | ensemble burn probability and arrival quantiles (default 30, allowed 5 to 100) |
-| `GET /api/results` | `reports/results.json` |
-| `GET /api/episodes` | per-episode raw results |
-| `GET /api/dataset` | manifest, lineage and parsed data issues |
-| `GET /api/model` | reports that no model exists |
-| `GET /api/files/{name}` | allow-listed report downloads |
+| Method | Path | Purpose |
+|---|---|---|
+| GET | /datasets?q=&tag= | Library: built-in (REAL-SYNTHETIC-BENCHMARK) and uploaded datasets with role, rows, quality |
+| PUT | /upload?filename=&delimiter= | Raw-body upload (CSV, TSV, JSON, GeoJSON, Excel, GeoTIFF, NetCDF, zipped shapefile, ZIP). Max 256 MB. Returns created datasets. 422 with a readable message for bad files, 413 for oversize |
+| GET | /datasets/{id} | Detection (role, column suggestions with reasons and units), mapping, profile, preview, default pipeline |
+| PATCH / DELETE | /datasets/{id} | Rename, tag, set role; delete (built-in datasets return 409) |
+| POST | /datasets/{id}/duplicate | Editable copy |
+| PUT | /datasets/{id}/mapping | Save column mapping and units (validated) |
+| GET / POST | /templates | Reusable mapping templates |
+| POST | /datasets/{id}/clean | Start a cleaning job `{steps?, checkpoint?:{scenario_id,cutoff_step}}` -> `{run_id}` |
+| GET | /runs/{id} | Status, progress, stage, report (log, before/after profiles, changed-cell map, lineage) |
+| WS | /ws/runs/{id} | Progress pushes until done |
+| GET | /runs/{id}/table, /download, /layers | Cleaned table preview, gz download, 64x64 layers |
+| POST | /environment | Merge cleaned terrain (+weather) into a 64x64 environment with derived features and lineage |
+| GET | /datasets/{id}/packets?scenario_id=&cutoff= | Which packets are available at a checkpoint |
 
-Invalid ignitions (out of grid, on non-fuel) or fleets return 422 with a message. Runs use 2 worker threads.
+Phase 5 adds the simulation WebSocket and the remaining endpoints.

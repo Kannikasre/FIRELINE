@@ -149,6 +149,12 @@ def _job(job_id: str, req: RunRequest, scn: Scenario) -> None:
 # --------------------------------------------------------------------------- app
 app = FastAPI(title="Fireline API", version="0.1.0",
               description="Wildfire simulation and containment decision support. Local only.")
+from fireline.api.data_routes import router as data_router
+
+app.include_router(data_router)
+from fireline.api.core_routes import router as core_router
+
+app.include_router(core_router)
 
 
 @app.get("/api/meta")

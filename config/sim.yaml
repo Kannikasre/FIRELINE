@@ -6,3 +6,13 @@ grid:
 time:
   step_minutes: 10
   episode_hours: 24
+
+# THE BLACKOUT bonus mission (constants asserted in tests/test_blackout_data.py)
+blackout:
+  raw_dir: data/raw/blackout
+  ignition_cell: C2015
+  last_step: 72
+  checkpoints: [18, 30, 42, 54, 66]
+  horizons_steps: [3, 6]
+  scenarios: [CAL01, BLIND01, BLIND02]
+  max_burn_steps: 12

@@ -1,0 +1,52 @@
+{
+ "burned_share_of_burnable": 0.7506426735218509,
+ "static_susceptibility": {
+  "roc_auc": 0.5729963988137269,
+  "pr_auc": 0.7896197739255448
+ },
+ "distance_to_ignition_only": {
+  "roc_auc": 0.8909453113966954
+ },
+ "dynamic_burn_probability_66": {
+  "roc_auc": 0.9614821352916255,
+  "pr_auc": 0.9854769628603463,
+  "note": "uses parameters fitted on CAL01, so this is in-sample for k and burn duration"
+ },
+ "top_regions_static": [
+  {
+   "cells": 21,
+   "mean_risk": 0.8792665355656624,
+   "centroid_row": 49.42857142857143,
+   "centroid_col": 48.476190476190474,
+   "area_ha": 21.0
+  },
+  {
+   "cells": 14,
+   "mean_risk": 0.8673285617792438,
+   "centroid_row": 22.642857142857142,
+   "centroid_col": 57.857142857142854,
+   "area_ha": 14.0
+  },
+  {
+   "cells": 18,
+   "mean_risk": 0.8574202139798678,
+   "centroid_row": 46.72222222222222,
+   "centroid_col": 13.0,
+   "area_ha": 18.0
+  },
+  {
+   "cells": 22,
+   "mean_risk": 0.8508122374276752,
+   "centroid_row": 43.68181818181818,
+   "centroid_col": 55.40909090909091,
+   "area_ha": 22.0
+  },
+  {
+   "cells": 62,
+   "mean_risk": 0.8408767876973372,
+   "centroid_row": 59.596774193548384,
+   "centroid_col": 14.258064516129032,
+   "area_ha": 62.0
+  }
+ ]
+}

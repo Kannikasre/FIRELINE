@@ -18,7 +18,9 @@ from sklearn.metrics import average_precision_score, brier_score_loss, log_loss,
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from fireline.data.fpa_fod import TEST_YEARS, TRAIN_YEARS, VALID_YEARS  # noqa: E402
+import itertools
+
+from fireline.data.fpa_fod import TEST_YEARS, TRAIN_YEARS, VALID_YEARS
 
 SEED = 20261221
 rng = np.random.default_rng(SEED)
@@ -34,7 +36,7 @@ def ece(y, p, bins=10):
 def reliability(y, p, bins=10):
     q = np.quantile(p, np.linspace(0, 1, bins + 1)); q[-1] += 1e-12
     out = []
-    for lo, hi in zip(q[:-1], q[1:]):
+    for lo, hi in itertools.pairwise(q):
         m = (p >= lo) & (p < hi)
         if m.any():
             out.append({"mean_pred": float(p[m].mean()), "observed": float(y[m].mean()), "n": int(m.sum())})
@@ -54,7 +56,7 @@ def score(y, p, prevalence):
     return {"roc_auc": float(roc_auc_score(y, p)), "roc_auc_ci95": boot_ci(y, p, roc_auc_score),
             "pr_auc": float(average_precision_score(y, p)), "pr_auc_ci95": boot_ci(y, p, average_precision_score),
             "brier": float(brier_score_loss(y, p)), "brier_skill_vs_prevalence": float(1 - brier_score_loss(y, p) / brier_score_loss(y, np.full(len(y), prevalence))),
-            "log_loss": float(log_loss(y, np.clip(p, 1e-6, 1 - 1e-6))), "ece": ece(y, p), "reliability": reliability(y, p), "n": int(len(y)), "positives": int(y.sum())}
+            "log_loss": float(log_loss(y, np.clip(p, 1e-6, 1 - 1e-6))), "ece": ece(y, p), "reliability": reliability(y, p), "n": len(y), "positives": int(y.sum())}
 
 
 def fit_hgb(Xtr, ytr, Xva, yva, cats, grid):
@@ -96,6 +98,7 @@ sm = (rate["sum"] + prev * 20) / (rate["count"] + 20)
 pBase = np.array([sm.get((s, m), prev) for s, m in zip(te_m.STATE, te_m.month)])
 imp = {}
 from sklearn.inspection import permutation_importance
+
 sub = rng.choice(len(Xte), 40000, replace=False)
 pi = permutation_importance(mA, Xte.iloc[sub], yte[sub], scoring="roc_auc", n_repeats=3, random_state=SEED)
 imp = {c: float(v) for c, v in zip(Xte.columns, pi.importances_mean)}

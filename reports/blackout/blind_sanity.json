@@ -1,0 +1,115 @@
+{
+ "BLIND01": {
+  "expected_affected_cells_fused": [
+   141.72057733907786,
+   433.9632752364463,
+   1076.0978880834782,
+   1667.6255212388842,
+   2658.6849476140865
+  ],
+  "expected_affected_cells_after_stacking": [
+   230.9571528265108,
+   554.7119166937599,
+   1233.3942953395497,
+   1898.9654675713036,
+   2857.22294858552
+  ],
+  "expected_burning_cells_fused": [
+   77.78702493743563,
+   157.36173857688846,
+   263.96301807006296,
+   305.9796747583539,
+   324.90644859506585
+  ],
+  "affected_monotone": true,
+  "packets_used": [
+   4542,
+   7289,
+   9756,
+   12652,
+   15652
+  ],
+  "posterior_vs_prior_mean_abs_diff_affected": [
+   0.012461127333111145,
+   0.02959964483878515,
+   0.053705546036964674,
+   0.0816779813251498,
+   0.06861272890955172
+  ],
+  "detected_wind_shifts": [
+   {
+    "reference_onset_step": 27,
+    "first_cutoff_that_detects": 28,
+    "lag_steps": 1,
+    "lag_minutes": 10
+   },
+   {
+    "reference_onset_step": 51,
+    "first_cutoff_that_detects": 52,
+    "lag_steps": 1,
+    "lag_minutes": 10
+   }
+  ],
+  "note": "No truth exists for blind scenarios: these are ensemble expectations and consistency checks, not accuracy."
+ },
+ "BLIND02": {
+  "expected_affected_cells_fused": [
+   153.99503562515247,
+   489.703917609907,
+   1105.7557627179826,
+   1710.364975756162,
+   2749.9023961919575
+  ],
+  "expected_affected_cells_after_stacking": [
+   241.92710881645908,
+   604.3126273278012,
+   1248.9937120846514,
+   1929.6982567073678,
+   2937.2553227597805
+  ],
+  "expected_burning_cells_fused": [
+   88.15348231447373,
+   196.342967588968,
+   272.59176562981804,
+   316.0881034607106,
+   363.43923571540086
+  ],
+  "affected_monotone": true,
+  "packets_used": [
+   4554,
+   7294,
+   9813,
+   12688,
+   15695
+  ],
+  "posterior_vs_prior_mean_abs_diff_affected": [
+   0.01114623228753404,
+   0.018186512378677588,
+   0.04520855182815483,
+   0.07201287698713035,
+   0.054323227013912026
+  ],
+  "detected_wind_shifts": [
+   {
+    "reference_onset_step": 21,
+    "first_cutoff_that_detects": 22,
+    "lag_steps": 1,
+    "lag_minutes": 10
+   },
+   {
+    "reference_onset_step": 45,
+    "first_cutoff_that_detects": 46,
+    "lag_steps": 1,
+    "lag_minutes": 10
+   }
+  ],
+  "note": "No truth exists for blind scenarios: these are ensemble expectations and consistency checks, not accuracy."
+ },
+ "CAL01_truth_affected_cells_for_scale": [
+  170,
+  569,
+  1211,
+  2060,
+  2920
+ ]
+}

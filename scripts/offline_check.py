@@ -28,14 +28,15 @@ def _no_dns(*a, **k):
 socket.socket.connect = _guard  # type: ignore[assignment]
 socket.getaddrinfo = _no_dns  # type: ignore[assignment]
 
-from fireline.eval.episode import make_synthetic_scenario, run_episode  # noqa: E402
-from fireline.eval.suite import make_strategy  # noqa: E402
+from fireline.eval.episode import make_synthetic_scenario, run_episode
+from fireline.eval.suite import make_strategy
 
 sc = make_synthetic_scenario(seed=17, max_steps=48)
 strat, risk = make_strategy("S4p", 17)
 k = run_episode(sc, strat, seed=17, risk=risk)
-from fastapi.testclient import TestClient  # noqa: E402
-from fireline.api.app import app  # noqa: E402
+from fastapi.testclient import TestClient
+
+from fireline.api.app import app
 
 c = TestClient(app)
 assert c.get("/api/meta").status_code == 200

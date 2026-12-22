@@ -32,7 +32,7 @@ def load_raw(db: Path = DB) -> pd.DataFrame:
 
 def clean(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     """Returns the cleaned frame and a quality report (counts of everything dropped or missing)."""
-    q: dict = {"rows_raw": int(len(df))}
+    q: dict = {"rows_raw": len(df)}
     q["missing"] = {c: int(df[c].isna().sum()) for c in df.columns}
     q["duplicate_fod_id"] = int(df["FOD_ID"].duplicated().sum())
     bad_geo = ~(df.LATITUDE.between(17, 72) & df.LONGITUDE.between(-180, -64))
@@ -50,7 +50,7 @@ def clean(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     d["large"] = (d.FIRE_SIZE >= LARGE_ACRES).astype(np.int8)
     d["cause"] = d.STAT_CAUSE_DESCR.fillna("Missing/Undefined")
     d["owner"] = d.OWNER_DESCR.fillna("UNKNOWN")
-    q["rows_clean"] = int(len(d))
+    q["rows_clean"] = len(d)
     q["cause_missing_or_undefined"] = int((d.cause == "Missing/Undefined").sum())
     q["discovery_time_missing_share"] = round(float(d.DISCOVERY_TIME.isna().mean()), 3)
     q["large_share"] = round(float(d.large.mean()), 4)

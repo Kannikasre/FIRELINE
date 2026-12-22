@@ -1,0 +1,6 @@
+{
+ "rate_scale": 0.85,
+ "burn_steps": 6,
+ "wind_is_from": true,
+ "rows_north": true
+}

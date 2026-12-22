@@ -22,11 +22,17 @@ ROOT = Path(__file__).resolve().parents[1]
 os.environ["PYTHONPATH"] = str(ROOT / "src") + os.pathsep + os.environ.get("PYTHONPATH", "")
 sys.path.insert(0, str(ROOT / "src"))
 
-import numpy as np  # noqa: E402
-import scipy  # noqa: E402
+import numpy as np
+import scipy
 
-from fireline.eval.suite import (  # noqa: E402
-    REFERENCE_FLEET, STRATEGY_KEYS, holm, paired, random_fleet, run_job, bootstrap_ci,
+from fireline.eval.suite import (
+    REFERENCE_FLEET,
+    STRATEGY_KEYS,
+    bootstrap_ci,
+    holm,
+    paired,
+    random_fleet,
+    run_job,
 )
 
 MAIN_SEEDS = list(range(1000, 1100))
@@ -99,7 +105,7 @@ def summarise(rows: list[dict], keys: list[str]) -> dict:
     s0 = arr(rows, "", "S0", "value_burned") if any(r["key"] == "S0" for r in rows) else None
     out = {}
     for k in keys:
-        e: dict = {"n": int(len(arr(rows, "", k, "burned_ha")))}
+        e: dict = {"n": len(arr(rows, "", k, "burned_ha"))}
         for kpi in KPIS:
             x = arr(rows, "", k, kpi)
             lo, hi = bootstrap_ci(x)

@@ -1,0 +1,221 @@
+{
+ "n_decisions": 100,
+ "per_strategy": {
+  "B0 no response": {
+   "new_cells_mean": 652.5482,
+   "ci95": [
+    618.722475,
+    687.7176349999999
+   ],
+   "reduction_vs_no_response": 0.0,
+   "reduction_pct": 0.0,
+   "safety_violations_mean": 0.0
+  },
+  "B1 greedy, raw sensors": {
+   "new_cells_mean": 642.2984,
+   "ci95": [
+    609.11025,
+    676.8286849999998
+   ],
+   "reduction_vs_no_response": 10.249799999999937,
+   "reduction_pct": 1.5707345449730625,
+   "safety_violations_mean": 0.72
+  },
+  "B2 greedy, estimated state": {
+   "new_cells_mean": 638.05,
+   "ci95": [
+    604.3537550000001,
+    672.9063
+   ],
+   "reduction_vs_no_response": 14.498199999999997,
+   "reduction_pct": 2.2217822376952356,
+   "safety_violations_mean": 1.05
+  },
+  "B3t predictive, estimate thresholded": {
+   "new_cells_mean": 637.0038,
+   "ci95": [
+    603.6052,
+    672.0056249999999
+   ],
+   "reduction_vs_no_response": 15.544399999999996,
+   "reduction_pct": 2.3821075592576957,
+   "safety_violations_mean": 1.61
+  },
+  "B3 uncertainty-aware predictive": {
+   "new_cells_mean": 636.7471999999999,
+   "ci95": [
+    602.6917500000001,
+    672.1455300000002
+   ],
+   "reduction_vs_no_response": 15.801000000000045,
+   "reduction_pct": 2.421430324993623,
+   "safety_violations_mean": 0.64
+  },
+  "B4 oracle (true state)": {
+   "new_cells_mean": 632.2538000000001,
+   "ci95": [
+    598.15092,
+    667.5991099999998
+   ],
+   "reduction_vs_no_response": 20.294399999999882,
+   "reduction_pct": 3.1100231369881826,
+   "safety_violations_mean": 0.81
+  }
+ },
+ "paired_new_cells": [
+  {
+   "a": "B1 greedy, raw sensors",
+   "b": "B0 no response",
+   "n": 100,
+   "mean_diff": -10.249799999999995,
+   "ci95": [
+    -12.198329999999993,
+    -8.339734999999997
+   ],
+   "median_diff": -8.680000000000064,
+   "p_wilcoxon": 2.4625962840678287e-14,
+   "cohen_dz": -1.0284582269319975,
+   "wins": 77,
+   "ties": 23,
+   "losses": 0
+  },
+  {
+   "a": "B2 greedy, estimated state",
+   "b": "B1 greedy, raw sensors",
+   "n": 100,
+   "mean_diff": -4.248399999999998,
+   "ci95": [
+    -5.968845000000003,
+    -2.498885000000002
+   ],
+   "median_diff": -4.8700000000000045,
+   "p_wilcoxon": 1.8791440464476597e-06,
+   "cohen_dz": -0.4842025776951401,
+   "wins": 74,
+   "ties": 1,
+   "losses": 25
+  },
+  {
+   "a": "B3t predictive, estimate thresholded",
+   "b": "B2 greedy, estimated state",
+   "n": 100,
+   "mean_diff": -1.0462000000000011,
+   "ci95": [
+    -2.233324999999997,
+    0.11335499999999317
+   ],
+   "median_diff": -0.009999999999990905,
+   "p_wilcoxon": 0.05178700913690478,
+   "cohen_dz": -0.1688117412815123,
+   "wins": 50,
+   "ties": 20,
+   "losses": 30
+  },
+  {
+   "a": "B3 uncertainty-aware predictive",
+   "b": "B3t predictive, estimate thresholded",
+   "n": 100,
+   "mean_diff": -0.25659999999999966,
+   "ci95": [
+    -1.9532300000000011,
+    1.40749
+   ],
+   "median_diff": 0.0,
+   "p_wilcoxon": 0.9275397006535673,
+   "cohen_dz": -0.02925246084154385,
+   "wins": 49,
+   "ties": 5,
+   "losses": 46
+  },
+  {
+   "a": "B3 uncertainty-aware predictive",
+   "b": "B2 greedy, estimated state",
+   "n": 100,
+   "mean_diff": -1.3028000000000008,
+   "ci95": [
+    -3.0294099999999995,
+    0.42148499999999356
+   ],
+   "median_diff": -0.410000000000025,
+   "p_wilcoxon": 0.2248696262440294,
+   "cohen_dz": -0.14809116430221847,
+   "wins": 55,
+   "ties": 2,
+   "losses": 43
+  },
+  {
+   "a": "B4 oracle (true state)",
+   "b": "B3 uncertainty-aware predictive",
+   "n": 100,
+   "mean_diff": -4.493399999999998,
+   "ci95": [
+    -5.910255000000002,
+    -3.0489949999999992
+   ],
+   "median_diff": -2.740000000000066,
+   "p_wilcoxon": 1.60837163970564e-08,
+   "cohen_dz": -0.6180374417058716,
+   "wins": 76,
+   "ties": 4,
+   "losses": 20
+  },
+  {
+   "a": "B4 oracle (true state)",
+   "b": "B2 greedy, estimated state",
+   "n": 100,
+   "mean_diff": -5.796199999999999,
+   "ci95": [
+    -7.434105,
+    -4.195184999999997
+   ],
+   "median_diff": -3.9699999999999704,
+   "p_wilcoxon": 1.0428877655116654e-09,
+   "cohen_dz": -0.695437039589824,
+   "wins": 76,
+   "ties": 4,
+   "losses": 20
+  }
+ ],
+ "per_checkpoint": {
+  "18": {
+   "B0 no response": 395.76599999999996,
+   "B1 greedy, raw sensors": 392.912,
+   "B2 greedy, estimated state": 381.896,
+   "B3t predictive, estimate thresholded": 382.586,
+   "B3 uncertainty-aware predictive": 376.653,
+   "B4 oracle (true state)": 373.415
+  },
+  "30": {
+   "B0 no response": 611.249,
+   "B1 greedy, raw sensors": 601.501,
+   "B2 greedy, estimated state": 598.6999999999999,
+   "B3t predictive, estimate thresholded": 595.0699999999999,
+   "B3 uncertainty-aware predictive": 597.1519999999999,
+   "B4 oracle (true state)": 594.344
+  },
+  "42": {
+   "B0 no response": 868.652,
+   "B1 greedy, raw sensors": 857.7349999999999,
+   "B2 greedy, estimated state": 853.8189999999998,
+   "B3t predictive, estimate thresholded": 852.684,
+   "B3 uncertainty-aware predictive": 855.132,
+   "B4 oracle (true state)": 850.019
+  },
+  "54": {
+   "B0 no response": 842.7869999999999,
+   "B1 greedy, raw sensors": 823.76,
+   "B2 greedy, estimated state": 824.99,
+   "B3t predictive, estimate thresholded": 823.4590000000001,
+   "B3 uncertainty-aware predictive": 822.6220000000001,
+   "B4 oracle (true state)": 818.653
+  },
+  "66": {
+   "B0 no response": 544.287,
+   "B1 greedy, raw sensors": 535.584,
+   "B2 greedy, estimated state": 530.8449999999999,
+   "B3t predictive, estimate thresholded": 531.22,
+   "B3 uncertainty-aware predictive": 532.177,
+   "B4 oracle (true state)": 524.838
+  }
+ }
+}

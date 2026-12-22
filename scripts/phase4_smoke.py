@@ -10,10 +10,14 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from fireline.eval.episode import make_synthetic_scenario, run_episode  # noqa: E402
-from fireline.optim.risk import PhysicsRisk  # noqa: E402
-from fireline.optim.strategies import (  # noqa: E402
-    GreedyNearest, NoResponse, PredictiveContainment, StaticRandom, ThreatHungarian,
+from fireline.eval.episode import make_synthetic_scenario, run_episode
+from fireline.optim.risk import PhysicsRisk
+from fireline.optim.strategies import (
+    GreedyNearest,
+    NoResponse,
+    PredictiveContainment,
+    StaticRandom,
+    ThreatHungarian,
 )
 
 COMP = {"crew": 2, "engine": 1, "dozer": 1, "helicopter": 1}

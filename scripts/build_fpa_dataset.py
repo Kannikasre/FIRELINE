@@ -5,11 +5,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from fireline.data.fpa_fod import clean, load_raw, split  # noqa: E402
+from fireline.data.fpa_fod import clean, load_raw, split
 
 d, q = clean(load_raw())
 s = split(d)
-q["splits"] = {k: {"rows": int(len(v)), "large": int(v.large.sum()), "years": [int(v.year.min()), int(v.year.max())]} for k, v in s.items()}
+q["splits"] = {k: {"rows": len(v), "large": int(v.large.sum()), "years": [int(v.year.min()), int(v.year.max())]} for k, v in s.items()}
 q["leakage_note"] = "Splits are by discovery year; no record appears in two splits (FOD_ID unique, checked)."
 assert d.FOD_ID.is_unique
 keep = ["FOD_ID", "year", "doy", "date", "LATITUDE", "LONGITUDE", "STATE", "cause", "owner", "FIRE_SIZE", "hectares", "large"]

@@ -11,7 +11,12 @@ from fireline.agents.units import load_types
 from fireline.eval.episode import load_objective, make_synthetic_scenario, run_episode
 from fireline.optim.risk import PhysicsRisk
 from fireline.optim.strategies import (
-    GreedyNearest, NoResponse, PredictiveContainment, StaticRandom, Strategy, ThreatHungarian,
+    GreedyNearest,
+    NoResponse,
+    PredictiveContainment,
+    StaticRandom,
+    Strategy,
+    ThreatHungarian,
 )
 from fireline.sim.events import Event, Gust, MoistureDrop, WindRamp, WindShift
 
@@ -30,7 +35,7 @@ REFERENCE_FLEET = {"crew": 2, "engine": 1, "dozer": 1, "helicopter": 1}
 
 
 def make_strategy(key: str, seed: int) -> tuple[Strategy, PhysicsRisk | None]:
-    risk = PhysicsRisk() if key.endswith("p") or key.endswith("p_nb") else None
+    risk = PhysicsRisk() if key.endswith(("p", "p_nb")) else None
     table: dict[str, Strategy] = {
         "S0": NoResponse(), "S1": GreedyNearest(), "S2": StaticRandom(seed=seed),
         "S3": ThreatHungarian(), "S3p": ThreatHungarian(),

@@ -1,5 +1,33 @@
 # Model card
 
+## Core ignition model (Phase 2, the model the simulator uses)
+- **Task**: per-neighbour ignition probability, P(target cell ignites in the next 10-minute step | one burning neighbour). The same probabilities drive the spread engine, the risk maps and the Blackout prior.
+- **Data**: `core_reference/historical_transitions.csv`, 12,120 rows, 120 scenarios; cleaned to 12,000 rows (120 exact duplicates removed); 300 missing moisture values are kept as missing and imputed with the training-fold median inside each fold. Positive rate 19.7%.
+- **Features**: fuel_density, moisture, slope_deg (positive = target uphill), wind_toward_target_ms (positive = tailwind), distance_m.
+- **Models compared**: base rate; logistic regression; physics form (Rothermel-style rate, p = 1 - exp(-R dt / d), fitted by maximum likelihood); gradient boosting (depth 3, 200 iterations).
+- **Validation**: 5-fold GroupKFold by scenario_id (no scenario in both train and test). Out-of-fold predictions pooled. 95% intervals from 300 bootstrap resamples of whole scenarios. F1 threshold chosen on training folds only. Numbers below are all held-out.
+
+| Model | ROC AUC [95% CI] | PR AUC | Brier | Log loss | ECE | F1 | Precision at top 10% |
+|---|---|---|---|---|---|---|---|
+| Base rate | 0.497 [0.487, 0.509] | 0.196 | 0.158 | 0.496 | 0.000 | 0.329 | 0.192 |
+| **Logistic (selected)** | **0.832 [0.823, 0.840]** | 0.576 | 0.116 | 0.371 | 0.007 | 0.560 | 0.675 |
+| Physics form | 0.820 [0.810, 0.827] | 0.556 | 0.120 | 0.383 | 0.020 | 0.547 | 0.665 |
+| Gradient boosting | 0.827 [0.817, 0.836] | 0.571 | 0.117 | 0.375 | 0.005 | 0.553 | 0.664 |
+
+- **Selection rule** (fixed before looking): keep gradient boosting only if the lower bound of its paired AUC gain over logistic exceeds 0.01. Observed gain -0.005 [-0.008, -0.003], so logistic is kept; boosting is slightly *worse*. Logistic beats the physics form by 0.013 AUC [0.009, 0.016].
+- **Coefficients per natural unit** (logit): fuel_density +3.12, moisture -5.17, slope_deg +0.046 per degree, wind_toward_target +0.123 per m/s, distance -0.0089 per m. All signs are physical.
+- **Importance** (held-out AUC drop when a feature is shuffled): fuel 0.096, wind 0.095, slope 0.083, moisture 0.059, distance 0.004. Gradient boosting gives the same ordering, which supports the physics reading.
+- **Robustness**: with one input replaced by its training median, logistic AUC falls to 0.78-0.79 (fuel, slope or wind missing), 0.80 (moisture) and 0.83 (distance). Moisture can be NaN natively.
+- **Calibration**: ECE 0.007 for logistic (reliability bins in the metrics file). No post-hoc calibration was needed.
+- **Limits**: AUC 0.83 means a lot of unexplained variation in single-cell ignition; the training data are synthetic; the model sees one burning neighbour at a time and combines neighbours by independence; it was trained on a wind-toward range of about -12 to 12 m/s, slopes to about 30 degrees, and inputs outside are clipped.
+- Files: `models/core_logistic.json` (coefficients), `models/core_physics.json`, `models/core_hgb.pkl` (final fits on all data; the table above is out-of-fold, not in-sample), `reports/models/core_ignition_metrics.json`. Reproduce: `python tasks.py train`.
+
+## Spread engine on CAL01 (held-out checkpoints)
+See `docs/METHODOLOGY.md`, section "Core simulator", for the calibration protocol. Held-out means: affected AUC 0.980, Brier 0.043; burning AUC 0.921, Brier 0.051.
+
+---
+
+## Supplementary models from the earlier build (not used by the grid simulator)
 Three models were trained on the real data the team supplied. None of them is connected to the synthetic simulator, optimiser or Forecast page: the simulator runs on generated terrain, these models describe US and Canadian records. All numbers are in `reports/models/*.json` and shown on the Model page. Seed 20261221.
 
 ## A. Vulnerability: P(final size ≥ 100 acres | an ignition occurs)

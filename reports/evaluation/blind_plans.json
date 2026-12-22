@@ -1,0 +1,2072 @@
+{
+ "note": "model expectations under the estimator's own beliefs; not measured outcomes",
+ "plans": [
+  {
+   "scenario": "BLIND01",
+   "checkpoint": 18,
+   "depot": [
+    2,
+    31
+   ],
+   "fleet": {
+    "crew": 3,
+    "engine": 2,
+    "dozer": 1,
+    "helicopter": 1
+   },
+   "wind_used": {
+    "speed": 7.8236944444444445,
+    "from_deg": 80.14126225709937
+   },
+   "expected_new_cells_no_response": 1307.56,
+   "strategies": {
+    "B2 greedy, estimated state": {
+     "expected_new_cells": 1293.76,
+     "expected_avoided_cells": 13.799999999999955,
+     "expected_safety_violations": 0,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        22,
+        26
+       ],
+       "reason": "nearest burning cell (22, 26), 20.6 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        22,
+        26
+       ],
+       "reason": "nearest burning cell (22, 26), 20.6 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        22,
+        26
+       ],
+       "reason": "nearest burning cell (22, 26), 20.6 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        22,
+        26
+       ],
+       "reason": "nearest burning cell (22, 26), 20.6 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        22,
+        26
+       ],
+       "reason": "nearest burning cell (22, 26), 20.6 cells away"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        22,
+        26
+       ],
+       "reason": "nearest burning cell (22, 26), 20.6 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        22,
+        26
+       ],
+       "reason": "nearest burning cell (22, 26), 20.6 cells away"
+      }
+     ]
+    },
+    "B3t predictive, estimate thresholded": {
+     "expected_new_cells": 1303.02,
+     "expected_avoided_cells": 4.539999999999964,
+     "expected_safety_violations": 2,
+     "assignments": [
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        21,
+        28
+       ],
+       "reason": "[plan 'balanced', expected cost 209.8 over 6 steps] firebreak ahead of front group 1"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        25,
+        22
+       ],
+       "reason": "[plan 'balanced', expected cost 209.8 over 6 steps] front group 1 (29 cells) holds 100% of the threat"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        23,
+        28
+       ],
+       "reason": "[plan 'balanced', expected cost 209.8 over 6 steps] front group 1 (29 cells) holds 100% of the threat"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        35,
+        22
+       ],
+       "reason": "[plan 'balanced', expected cost 209.8 over 6 steps] front group 1 (29 cells) holds 100% of the threat"
+      }
+     ]
+    },
+    "B3 uncertainty-aware predictive": {
+     "expected_new_cells": 1291.36,
+     "expected_avoided_cells": 16.200000000000045,
+     "expected_safety_violations": 0,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        21,
+        28
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 1939.2 over 6 steps] nearest burning cell (21, 28), 19.2 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        21,
+        28
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 1939.2 over 6 steps] nearest burning cell (21, 28), 19.2 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        21,
+        28
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 1939.2 over 6 steps] nearest burning cell (21, 28), 19.2 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        21,
+        28
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 1939.2 over 6 steps] nearest burning cell (21, 28), 19.2 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        24,
+        33
+       ],
+       "reason": "retargeted by lookahead"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        21,
+        28
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 1939.2 over 6 steps] nearest burning cell (21, 28), 19.2 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        21,
+        28
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 1939.2 over 6 steps] nearest burning cell (21, 28), 19.2 cells away"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "BLIND01",
+   "checkpoint": 30,
+   "depot": [
+    21,
+    43
+   ],
+   "fleet": {
+    "crew": 3,
+    "engine": 2,
+    "dozer": 1,
+    "helicopter": 1
+   },
+   "wind_used": {
+    "speed": 9.320869444444444,
+    "from_deg": 235.01183044153865
+   },
+   "expected_new_cells_no_response": 1437.08,
+   "strategies": {
+    "B2 greedy, estimated state": {
+     "expected_new_cells": 1420.32,
+     "expected_avoided_cells": 16.75999999999999,
+     "expected_safety_violations": 3,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        23,
+        40
+       ],
+       "reason": "nearest burning cell (23, 40), 3.6 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        23,
+        40
+       ],
+       "reason": "nearest burning cell (23, 40), 3.6 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        23,
+        40
+       ],
+       "reason": "nearest burning cell (23, 40), 3.6 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        23,
+        40
+       ],
+       "reason": "nearest burning cell (23, 40), 3.6 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        23,
+        40
+       ],
+       "reason": "nearest burning cell (23, 40), 3.6 cells away"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        23,
+        40
+       ],
+       "reason": "nearest burning cell (23, 40), 3.6 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        23,
+        40
+       ],
+       "reason": "nearest burning cell (23, 40), 3.6 cells away"
+      }
+     ]
+    },
+    "B3t predictive, estimate thresholded": {
+     "expected_new_cells": 1423.42,
+     "expected_avoided_cells": 13.659999999999854,
+     "expected_safety_violations": 5,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        23,
+        40
+       ],
+       "reason": "[plan 'balanced', expected cost 417.3 over 6 steps] front group 3 (20 cells) holds 57% of the threat"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        33,
+        39
+       ],
+       "reason": "[plan 'balanced', expected cost 417.3 over 6 steps] front group 3 (20 cells) holds 57% of the threat"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        18,
+        30
+       ],
+       "reason": "[plan 'balanced', expected cost 417.3 over 6 steps] front group 1 (10 cells) holds 17% of the threat"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        24,
+        41
+       ],
+       "reason": "[plan 'balanced', expected cost 417.3 over 6 steps] firebreak ahead of front group 3"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        35,
+        38
+       ],
+       "reason": "[plan 'balanced', expected cost 417.3 over 6 steps] front group 3 (20 cells) holds 57% of the threat"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        17,
+        27
+       ],
+       "reason": "[plan 'balanced', expected cost 417.3 over 6 steps] front group 1 (10 cells) holds 17% of the threat"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        42,
+        27
+       ],
+       "reason": "[plan 'balanced', expected cost 417.3 over 6 steps] front group 2 (18 cells) holds 26% of the threat"
+      }
+     ]
+    },
+    "B3 uncertainty-aware predictive": {
+     "expected_new_cells": 1415.44,
+     "expected_avoided_cells": 21.639999999999873,
+     "expected_safety_violations": 0,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        22,
+        41
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 2588.5 over 6 steps] nearest burning cell (22, 41), 2.2 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        22,
+        41
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 2588.5 over 6 steps] nearest burning cell (22, 41), 2.2 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        22,
+        41
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 2588.5 over 6 steps] nearest burning cell (22, 41), 2.2 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        22,
+        41
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 2588.5 over 6 steps] nearest burning cell (22, 41), 2.2 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        22,
+        41
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 2588.5 over 6 steps] nearest burning cell (22, 41), 2.2 cells away"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        22,
+        41
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 2588.5 over 6 steps] nearest burning cell (22, 41), 2.2 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        35,
+        39
+       ],
+       "reason": "retargeted by lookahead"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "BLIND01",
+   "checkpoint": 42,
+   "depot": [
+    25,
+    52
+   ],
+   "fleet": {
+    "crew": 3,
+    "engine": 2,
+    "dozer": 1,
+    "helicopter": 1
+   },
+   "wind_used": {
+    "speed": 8.633933333333335,
+    "from_deg": 247.2597291138356
+   },
+   "expected_new_cells_no_response": 1422.58,
+   "strategies": {
+    "B2 greedy, estimated state": {
+     "expected_new_cells": 1408.02,
+     "expected_avoided_cells": 14.559999999999945,
+     "expected_safety_violations": 0,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        27,
+        49
+       ],
+       "reason": "nearest burning cell (27, 49), 3.6 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        27,
+        49
+       ],
+       "reason": "nearest burning cell (27, 49), 3.6 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        27,
+        49
+       ],
+       "reason": "nearest burning cell (27, 49), 3.6 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        27,
+        49
+       ],
+       "reason": "nearest burning cell (27, 49), 3.6 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        27,
+        49
+       ],
+       "reason": "nearest burning cell (27, 49), 3.6 cells away"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        27,
+        49
+       ],
+       "reason": "nearest burning cell (27, 49), 3.6 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        27,
+        49
+       ],
+       "reason": "nearest burning cell (27, 49), 3.6 cells away"
+      }
+     ]
+    },
+    "B3t predictive, estimate thresholded": {
+     "expected_new_cells": 1417.46,
+     "expected_avoided_cells": 5.119999999999891,
+     "expected_safety_violations": 5,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        52,
+        35
+       ],
+       "reason": "retargeted by lookahead"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        33,
+        48
+       ],
+       "reason": "[plan 'nearest-first', expected cost 432.6 over 6 steps] front group 1 (25 cells) holds 29% of the threat"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        18,
+        45
+       ],
+       "reason": "[plan 'nearest-first', expected cost 432.6 over 6 steps] front group 1 (25 cells) holds 29% of the threat"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        30,
+        50
+       ],
+       "reason": "[plan 'nearest-first', expected cost 432.6 over 6 steps] firebreak ahead of front group 1"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        46,
+        42
+       ],
+       "reason": "[plan 'nearest-first', expected cost 432.6 over 6 steps] front group 2 (18 cells) holds 50% of the threat"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        46,
+        41
+       ],
+       "reason": "[plan 'nearest-first', expected cost 432.6 over 6 steps] front group 2 (18 cells) holds 50% of the threat"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        48,
+        39
+       ],
+       "reason": "[plan 'nearest-first', expected cost 432.6 over 6 steps] front group 2 (18 cells) holds 50% of the threat"
+      }
+     ]
+    },
+    "B3 uncertainty-aware predictive": {
+     "expected_new_cells": 1397.2,
+     "expected_avoided_cells": 25.37999999999988,
+     "expected_safety_violations": 0,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        25,
+        51
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3233.8 over 6 steps] nearest burning cell (25, 51), 1.0 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        25,
+        51
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3233.8 over 6 steps] nearest burning cell (25, 51), 1.0 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        25,
+        51
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3233.8 over 6 steps] nearest burning cell (25, 51), 1.0 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        25,
+        51
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3233.8 over 6 steps] nearest burning cell (25, 51), 1.0 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        25,
+        51
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3233.8 over 6 steps] nearest burning cell (25, 51), 1.0 cells away"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        25,
+        51
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3233.8 over 6 steps] nearest burning cell (25, 51), 1.0 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        25,
+        51
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3233.8 over 6 steps] nearest burning cell (25, 51), 1.0 cells away"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "BLIND01",
+   "checkpoint": 54,
+   "depot": [
+    20,
+    57
+   ],
+   "fleet": {
+    "crew": 3,
+    "engine": 2,
+    "dozer": 1,
+    "helicopter": 1
+   },
+   "wind_used": {
+    "speed": 8.5608,
+    "from_deg": 154.59052585080477
+   },
+   "expected_new_cells_no_response": 1312.92,
+   "strategies": {
+    "B2 greedy, estimated state": {
+     "expected_new_cells": 1309.84,
+     "expected_avoided_cells": 3.0800000000001546,
+     "expected_safety_violations": 4,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        24,
+        55
+       ],
+       "reason": "nearest burning cell (24, 55), 4.5 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        24,
+        55
+       ],
+       "reason": "nearest burning cell (24, 55), 4.5 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        24,
+        55
+       ],
+       "reason": "nearest burning cell (24, 55), 4.5 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        24,
+        55
+       ],
+       "reason": "nearest burning cell (24, 55), 4.5 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        24,
+        55
+       ],
+       "reason": "nearest burning cell (24, 55), 4.5 cells away"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        24,
+        55
+       ],
+       "reason": "nearest burning cell (24, 55), 4.5 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        24,
+        55
+       ],
+       "reason": "nearest burning cell (24, 55), 4.5 cells away"
+      }
+     ]
+    },
+    "B3t predictive, estimate thresholded": {
+     "expected_new_cells": 1307.4,
+     "expected_avoided_cells": 5.519999999999982,
+     "expected_safety_violations": 7,
+     "assignments": [
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        55,
+        48
+       ],
+       "reason": "[plan 'focus-top-front', expected cost 362.5 over 6 steps] firebreak ahead of front group 6"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        33,
+        58
+       ],
+       "reason": "retargeted by lookahead"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        56,
+        36
+       ],
+       "reason": "[plan 'focus-top-front', expected cost 362.5 over 6 steps] front group 6 (9 cells) holds 100% of the threat"
+      }
+     ]
+    },
+    "B3 uncertainty-aware predictive": {
+     "expected_new_cells": 1295.02,
+     "expected_avoided_cells": 17.90000000000009,
+     "expected_safety_violations": 0,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        20,
+        58
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3334.0 over 6 steps] nearest burning cell (20, 58), 1.0 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        20,
+        58
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3334.0 over 6 steps] nearest burning cell (20, 58), 1.0 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        20,
+        58
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3334.0 over 6 steps] nearest burning cell (20, 58), 1.0 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        20,
+        58
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3334.0 over 6 steps] nearest burning cell (20, 58), 1.0 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        58,
+        39
+       ],
+       "reason": "retargeted by lookahead"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        20,
+        58
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3334.0 over 6 steps] nearest burning cell (20, 58), 1.0 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        20,
+        58
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3334.0 over 6 steps] nearest burning cell (20, 58), 1.0 cells away"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "BLIND01",
+   "checkpoint": 66,
+   "depot": [
+    41,
+    59
+   ],
+   "fleet": {
+    "crew": 3,
+    "engine": 2,
+    "dozer": 1,
+    "helicopter": 1
+   },
+   "wind_used": {
+    "speed": 7.069361111111111,
+    "from_deg": 165.4604460684106
+   },
+   "expected_new_cells_no_response": 641.44,
+   "strategies": {
+    "B2 greedy, estimated state": {
+     "expected_new_cells": 640.66,
+     "expected_avoided_cells": 0.7800000000000864,
+     "expected_safety_violations": 7,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        54,
+        57
+       ],
+       "reason": "nearest burning cell (54, 57), 13.2 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        54,
+        57
+       ],
+       "reason": "nearest burning cell (54, 57), 13.2 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        54,
+        57
+       ],
+       "reason": "nearest burning cell (54, 57), 13.2 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        54,
+        57
+       ],
+       "reason": "nearest burning cell (54, 57), 13.2 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        54,
+        57
+       ],
+       "reason": "nearest burning cell (54, 57), 13.2 cells away"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        54,
+        57
+       ],
+       "reason": "nearest burning cell (54, 57), 13.2 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        54,
+        57
+       ],
+       "reason": "nearest burning cell (54, 57), 13.2 cells away"
+      }
+     ]
+    },
+    "B3t predictive, estimate thresholded": {
+     "expected_new_cells": 641.44,
+     "expected_avoided_cells": 0.0,
+     "expected_safety_violations": 7,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        54,
+        57
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 162.2 over 6 steps] nearest burning cell (54, 57), 13.2 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        54,
+        57
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 162.2 over 6 steps] nearest burning cell (54, 57), 13.2 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        54,
+        57
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 162.2 over 6 steps] nearest burning cell (54, 57), 13.2 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        54,
+        57
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 162.2 over 6 steps] nearest burning cell (54, 57), 13.2 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        54,
+        57
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 162.2 over 6 steps] nearest burning cell (54, 57), 13.2 cells away"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        54,
+        57
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 162.2 over 6 steps] nearest burning cell (54, 57), 13.2 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        56,
+        52
+       ],
+       "reason": "retargeted by lookahead"
+      }
+     ]
+    },
+    "B3 uncertainty-aware predictive": {
+     "expected_new_cells": 631.48,
+     "expected_avoided_cells": 9.960000000000036,
+     "expected_safety_violations": 0,
+     "assignments": [
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        40,
+        59
+       ],
+       "reason": "[plan 'balanced', expected cost 1836.3 over 6 steps] firebreak ahead of front group 1"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        35,
+        62
+       ],
+       "reason": "[plan 'balanced', expected cost 1836.3 over 6 steps] front group 1 (3890 cells) holds 100% of the threat"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "BLIND02",
+   "checkpoint": 18,
+   "depot": [
+    3,
+    25
+   ],
+   "fleet": {
+    "crew": 3,
+    "engine": 2,
+    "dozer": 1,
+    "helicopter": 1
+   },
+   "wind_used": {
+    "speed": 7.446202777777778,
+    "from_deg": 83.44671458253411
+   },
+   "expected_new_cells_no_response": 1313.84,
+   "strategies": {
+    "B2 greedy, estimated state": {
+     "expected_new_cells": 1306.3,
+     "expected_avoided_cells": 7.539999999999964,
+     "expected_safety_violations": 3,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        23,
+        25
+       ],
+       "reason": "nearest burning cell (23, 25), 20.0 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        23,
+        25
+       ],
+       "reason": "nearest burning cell (23, 25), 20.0 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        23,
+        25
+       ],
+       "reason": "nearest burning cell (23, 25), 20.0 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        23,
+        25
+       ],
+       "reason": "nearest burning cell (23, 25), 20.0 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        23,
+        25
+       ],
+       "reason": "nearest burning cell (23, 25), 20.0 cells away"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        23,
+        25
+       ],
+       "reason": "nearest burning cell (23, 25), 20.0 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        23,
+        25
+       ],
+       "reason": "nearest burning cell (23, 25), 20.0 cells away"
+      }
+     ]
+    },
+    "B3t predictive, estimate thresholded": {
+     "expected_new_cells": 1308.44,
+     "expected_avoided_cells": 5.399999999999864,
+     "expected_safety_violations": 3,
+     "assignments": [
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        21,
+        25
+       ],
+       "reason": "[plan 'balanced', expected cost 147.7 over 6 steps] firebreak ahead of front group 1"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        23,
+        28
+       ],
+       "reason": "[plan 'balanced', expected cost 147.7 over 6 steps] front group 1 (32 cells) holds 100% of the threat"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        24,
+        24
+       ],
+       "reason": "[plan 'balanced', expected cost 147.7 over 6 steps] front group 1 (32 cells) holds 100% of the threat"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        26,
+        34
+       ],
+       "reason": "[plan 'balanced', expected cost 147.7 over 6 steps] front group 1 (32 cells) holds 100% of the threat"
+      }
+     ]
+    },
+    "B3 uncertainty-aware predictive": {
+     "expected_new_cells": 1298.8,
+     "expected_avoided_cells": 15.039999999999964,
+     "expected_safety_violations": 1,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        21,
+        25
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 1957.2 over 6 steps] nearest burning cell (21, 25), 18.0 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        21,
+        25
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 1957.2 over 6 steps] nearest burning cell (21, 25), 18.0 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        21,
+        25
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 1957.2 over 6 steps] nearest burning cell (21, 25), 18.0 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        21,
+        25
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 1957.2 over 6 steps] nearest burning cell (21, 25), 18.0 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        22,
+        25
+       ],
+       "reason": "retargeted by lookahead"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        21,
+        25
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 1957.2 over 6 steps] nearest burning cell (21, 25), 18.0 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        21,
+        25
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 1957.2 over 6 steps] nearest burning cell (21, 25), 18.0 cells away"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "BLIND02",
+   "checkpoint": 30,
+   "depot": [
+    21,
+    16
+   ],
+   "fleet": {
+    "crew": 3,
+    "engine": 2,
+    "dozer": 1,
+    "helicopter": 1
+   },
+   "wind_used": {
+    "speed": 9.7131,
+    "from_deg": 313.55359610230335
+   },
+   "expected_new_cells_no_response": 1388.66,
+   "strategies": {
+    "B2 greedy, estimated state": {
+     "expected_new_cells": 1374.58,
+     "expected_avoided_cells": 14.080000000000155,
+     "expected_safety_violations": 0,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        21,
+        18
+       ],
+       "reason": "nearest burning cell (21, 18), 2.0 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        21,
+        18
+       ],
+       "reason": "nearest burning cell (21, 18), 2.0 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        21,
+        18
+       ],
+       "reason": "nearest burning cell (21, 18), 2.0 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        21,
+        18
+       ],
+       "reason": "nearest burning cell (21, 18), 2.0 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        21,
+        18
+       ],
+       "reason": "nearest burning cell (21, 18), 2.0 cells away"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        21,
+        18
+       ],
+       "reason": "nearest burning cell (21, 18), 2.0 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        21,
+        18
+       ],
+       "reason": "nearest burning cell (21, 18), 2.0 cells away"
+      }
+     ]
+    },
+    "B3t predictive, estimate thresholded": {
+     "expected_new_cells": 1378.94,
+     "expected_avoided_cells": 9.720000000000027,
+     "expected_safety_violations": 5,
+     "assignments": [
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        13,
+        27
+       ],
+       "reason": "[plan 'focus-top-front', expected cost 385.9 over 6 steps] firebreak ahead of front group 1"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        31,
+        41
+       ],
+       "reason": "[plan 'focus-top-front', expected cost 385.9 over 6 steps] front group 1 (43 cells) holds 100% of the threat"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        14,
+        28
+       ],
+       "reason": "[plan 'focus-top-front', expected cost 385.9 over 6 steps] front group 1 (43 cells) holds 100% of the threat"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        39,
+        20
+       ],
+       "reason": "retargeted by lookahead"
+      }
+     ]
+    },
+    "B3 uncertainty-aware predictive": {
+     "expected_new_cells": 1383.42,
+     "expected_avoided_cells": 5.240000000000009,
+     "expected_safety_violations": 6,
+     "assignments": [
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        36,
+        38
+       ],
+       "reason": "[plan 'balanced', expected cost 2919.6 over 6 steps] front group 1 (3890 cells) holds 100% of the threat"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        34,
+        38
+       ],
+       "reason": "[plan 'balanced', expected cost 2919.6 over 6 steps] front group 1 (3890 cells) holds 100% of the threat"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        32,
+        42
+       ],
+       "reason": "[plan 'balanced', expected cost 2919.6 over 6 steps] front group 1 (3890 cells) holds 100% of the threat"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "BLIND02",
+   "checkpoint": 42,
+   "depot": [
+    25,
+    5
+   ],
+   "fleet": {
+    "crew": 3,
+    "engine": 2,
+    "dozer": 1,
+    "helicopter": 1
+   },
+   "wind_used": {
+    "speed": 8.8145,
+    "from_deg": 317.89608684210435
+   },
+   "expected_new_cells_no_response": 1325.04,
+   "strategies": {
+    "B2 greedy, estimated state": {
+     "expected_new_cells": 1315.4,
+     "expected_avoided_cells": 9.639999999999873,
+     "expected_safety_violations": 6,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        20,
+        12
+       ],
+       "reason": "nearest burning cell (20, 12), 8.6 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        20,
+        12
+       ],
+       "reason": "nearest burning cell (20, 12), 8.6 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        20,
+        12
+       ],
+       "reason": "nearest burning cell (20, 12), 8.6 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        20,
+        12
+       ],
+       "reason": "nearest burning cell (20, 12), 8.6 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        20,
+        12
+       ],
+       "reason": "nearest burning cell (20, 12), 8.6 cells away"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        20,
+        12
+       ],
+       "reason": "nearest burning cell (20, 12), 8.6 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        20,
+        12
+       ],
+       "reason": "nearest burning cell (20, 12), 8.6 cells away"
+      }
+     ]
+    },
+    "B3t predictive, estimate thresholded": {
+     "expected_new_cells": 1307.8,
+     "expected_avoided_cells": 17.24000000000001,
+     "expected_safety_violations": 1,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        36,
+        46
+       ],
+       "reason": "[plan 'nearest-first', expected cost 718.2 over 6 steps] front group 3 (15 cells) holds 61% of the threat"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        6,
+        19
+       ],
+       "reason": "[plan 'nearest-first', expected cost 718.2 over 6 steps] front group 1 (41 cells) holds 38% of the threat"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        17,
+        14
+       ],
+       "reason": "[plan 'nearest-first', expected cost 718.2 over 6 steps] front group 2 (2 cells) holds 0% of the threat"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        19,
+        11
+       ],
+       "reason": "[plan 'nearest-first', expected cost 718.2 over 6 steps] firebreak ahead of front group 2"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        37,
+        46
+       ],
+       "reason": "[plan 'nearest-first', expected cost 718.2 over 6 steps] front group 3 (15 cells) holds 61% of the threat"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        5,
+        34
+       ],
+       "reason": "[plan 'nearest-first', expected cost 718.2 over 6 steps] front group 1 (41 cells) holds 38% of the threat"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        4,
+        31
+       ],
+       "reason": "[plan 'nearest-first', expected cost 718.2 over 6 steps] front group 1 (41 cells) holds 38% of the threat"
+      }
+     ]
+    },
+    "B3 uncertainty-aware predictive": {
+     "expected_new_cells": 1307.86,
+     "expected_avoided_cells": 17.180000000000064,
+     "expected_safety_violations": 0,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        33,
+        48
+       ],
+       "reason": "retargeted by lookahead"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        25,
+        10
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3034.5 over 6 steps] nearest burning cell (25, 10), 5.0 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        25,
+        10
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3034.5 over 6 steps] nearest burning cell (25, 10), 5.0 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        25,
+        10
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3034.5 over 6 steps] nearest burning cell (25, 10), 5.0 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        25,
+        10
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3034.5 over 6 steps] nearest burning cell (25, 10), 5.0 cells away"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        25,
+        10
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3034.5 over 6 steps] nearest burning cell (25, 10), 5.0 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        25,
+        10
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3034.5 over 6 steps] nearest burning cell (25, 10), 5.0 cells away"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "BLIND02",
+   "checkpoint": 54,
+   "depot": [
+    26,
+    57
+   ],
+   "fleet": {
+    "crew": 3,
+    "engine": 2,
+    "dozer": 1,
+    "helicopter": 1
+   },
+   "wind_used": {
+    "speed": 8.532555555555556,
+    "from_deg": 173.77732934704449
+   },
+   "expected_new_cells_no_response": 1271.88,
+   "strategies": {
+    "B2 greedy, estimated state": {
+     "expected_new_cells": 1260.88,
+     "expected_avoided_cells": 11.0,
+     "expected_safety_violations": 0,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        29,
+        54
+       ],
+       "reason": "nearest burning cell (29, 54), 4.2 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        29,
+        54
+       ],
+       "reason": "nearest burning cell (29, 54), 4.2 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        29,
+        54
+       ],
+       "reason": "nearest burning cell (29, 54), 4.2 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        29,
+        54
+       ],
+       "reason": "nearest burning cell (29, 54), 4.2 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        29,
+        54
+       ],
+       "reason": "nearest burning cell (29, 54), 4.2 cells away"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        29,
+        54
+       ],
+       "reason": "nearest burning cell (29, 54), 4.2 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        29,
+        54
+       ],
+       "reason": "nearest burning cell (29, 54), 4.2 cells away"
+      }
+     ]
+    },
+    "B3t predictive, estimate thresholded": {
+     "expected_new_cells": 1262.0,
+     "expected_avoided_cells": 9.88000000000011,
+     "expected_safety_violations": 4,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        4,
+        41
+       ],
+       "reason": "[plan 'nearest-first', expected cost 507.3 over 6 steps] front group 1 (1 cells) holds 0% of the threat"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        52,
+        39
+       ],
+       "reason": "[plan 'nearest-first', expected cost 507.3 over 6 steps] front group 6 (5 cells) holds 51% of the threat"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        33,
+        53
+       ],
+       "reason": "[plan 'nearest-first', expected cost 507.3 over 6 steps] front group 3 (2 cells) holds 4% of the threat"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        51,
+        43
+       ],
+       "reason": "[plan 'nearest-first', expected cost 507.3 over 6 steps] firebreak ahead of front group 6"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        55,
+        31
+       ],
+       "reason": "[plan 'nearest-first', expected cost 507.3 over 6 steps] front group 8 (10 cells) holds 27% of the threat"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        56,
+        20
+       ],
+       "reason": "[plan 'nearest-first', expected cost 507.3 over 6 steps] front group 9 (2 cells) holds 3% of the threat"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        56,
+        31
+       ],
+       "reason": "[plan 'nearest-first', expected cost 507.3 over 6 steps] front group 8 (10 cells) holds 27% of the threat"
+      }
+     ]
+    },
+    "B3 uncertainty-aware predictive": {
+     "expected_new_cells": 1254.66,
+     "expected_avoided_cells": 17.220000000000027,
+     "expected_safety_violations": 1,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        43,
+        51
+       ],
+       "reason": "retargeted by lookahead"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        24,
+        57
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3966.6 over 6 steps] nearest burning cell (24, 57), 2.0 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        24,
+        57
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3966.6 over 6 steps] nearest burning cell (24, 57), 2.0 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        24,
+        57
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3966.6 over 6 steps] nearest burning cell (24, 57), 2.0 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        24,
+        57
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3966.6 over 6 steps] nearest burning cell (24, 57), 2.0 cells away"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        24,
+        57
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3966.6 over 6 steps] nearest burning cell (24, 57), 2.0 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        24,
+        57
+       ],
+       "reason": "[plan 'S1 greedy nearest', expected cost 3966.6 over 6 steps] nearest burning cell (24, 57), 2.0 cells away"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "scenario": "BLIND02",
+   "checkpoint": 66,
+   "depot": [
+    40,
+    58
+   ],
+   "fleet": {
+    "crew": 3,
+    "engine": 2,
+    "dozer": 1,
+    "helicopter": 1
+   },
+   "wind_used": {
+    "speed": 7.0872,
+    "from_deg": 171.9162987511382
+   },
+   "expected_new_cells_no_response": 609.7,
+   "strategies": {
+    "B2 greedy, estimated state": {
+     "expected_new_cells": 601.62,
+     "expected_avoided_cells": 8.080000000000041,
+     "expected_safety_violations": 0,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        42,
+        57
+       ],
+       "reason": "nearest burning cell (42, 57), 2.2 cells away"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        42,
+        57
+       ],
+       "reason": "nearest burning cell (42, 57), 2.2 cells away"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        42,
+        57
+       ],
+       "reason": "nearest burning cell (42, 57), 2.2 cells away"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        42,
+        57
+       ],
+       "reason": "nearest burning cell (42, 57), 2.2 cells away"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        42,
+        57
+       ],
+       "reason": "nearest burning cell (42, 57), 2.2 cells away"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        42,
+        57
+       ],
+       "reason": "nearest burning cell (42, 57), 2.2 cells away"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        42,
+        57
+       ],
+       "reason": "nearest burning cell (42, 57), 2.2 cells away"
+      }
+     ]
+    },
+    "B3t predictive, estimate thresholded": {
+     "expected_new_cells": 600.84,
+     "expected_avoided_cells": 8.860000000000014,
+     "expected_safety_violations": 2,
+     "assignments": [
+      {
+       "unit": 0,
+       "kind": "attack",
+       "target": [
+        43,
+        57
+       ],
+       "reason": "[plan 'balanced', expected cost 195.2 over 6 steps] front group 3 (7 cells) holds 51% of the threat"
+      },
+      {
+       "unit": 1,
+       "kind": "attack",
+       "target": [
+        44,
+        57
+       ],
+       "reason": "[plan 'balanced', expected cost 195.2 over 6 steps] front group 3 (7 cells) holds 51% of the threat"
+      },
+      {
+       "unit": 2,
+       "kind": "attack",
+       "target": [
+        33,
+        60
+       ],
+       "reason": "[plan 'balanced', expected cost 195.2 over 6 steps] front group 2 (1 cells) holds 2% of the threat"
+      },
+      {
+       "unit": 3,
+       "kind": "break",
+       "target": [
+        43,
+        59
+       ],
+       "reason": "[plan 'balanced', expected cost 195.2 over 6 steps] firebreak ahead of front group 3"
+      },
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        51,
+        3
+       ],
+       "reason": "retargeted by lookahead"
+      },
+      {
+       "unit": 5,
+       "kind": "attack",
+       "target": [
+        59,
+        44
+       ],
+       "reason": "[plan 'balanced', expected cost 195.2 over 6 steps] front group 5 (11 cells) holds 14% of the threat"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        60,
+        43
+       ],
+       "reason": "[plan 'balanced', expected cost 195.2 over 6 steps] front group 5 (11 cells) holds 14% of the threat"
+      }
+     ]
+    },
+    "B3 uncertainty-aware predictive": {
+     "expected_new_cells": 604.66,
+     "expected_avoided_cells": 5.040000000000077,
+     "expected_safety_violations": 0,
+     "assignments": [
+      {
+       "unit": 4,
+       "kind": "attack",
+       "target": [
+        43,
+        57
+       ],
+       "reason": "[plan 'balanced', expected cost 1830.7 over 6 steps] front group 1 (3890 cells) holds 100% of the threat"
+      },
+      {
+       "unit": 6,
+       "kind": "attack",
+       "target": [
+        44,
+        57
+       ],
+       "reason": "[plan 'balanced', expected cost 1830.7 over 6 steps] front group 1 (3890 cells) holds 100% of the threat"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

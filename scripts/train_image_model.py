@@ -14,9 +14,9 @@ from pathlib import Path
 
 import numpy as np
 import torch
-import torch.nn as nn
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import accuracy_score, average_precision_score, roc_auc_score
+from torch import nn
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = 20261221
@@ -40,7 +40,7 @@ def boot(yt, p, fn, n=200):
 
 
 def metrics(yt, p):
-    return {"n": int(len(yt)), "wildfire_share": float(yt.mean()), "accuracy": float(accuracy_score(yt, p > 0.5)), "roc_auc": float(roc_auc_score(yt, p)),
+    return {"n": len(yt), "wildfire_share": float(yt.mean()), "accuracy": float(accuracy_score(yt, p > 0.5)), "roc_auc": float(roc_auc_score(yt, p)),
             "roc_auc_ci95": boot(yt, p, roc_auc_score), "pr_auc": float(average_precision_score(yt, p)),
             "majority_class_accuracy": float(max(yt.mean(), 1 - yt.mean()))}
 
@@ -105,7 +105,7 @@ gs = np.array([g[c] for c in cell]); gi = {s: np.where(gs == s)[0] for s in ("tr
 m2, ep2, h2 = train(gi["train"], gi["valid"], "grouped")
 p2 = predict(m2, gi["test"]); pl2 = loc_baseline(gi["train"], gi["valid"], gi["test"])
 report["grouped_split"] = {"best_epoch": ep2, "history": h2, "cnn": metrics(y[gi["test"]], p2), "location_only": metrics(y[gi["test"]], pl2),
-                           "sizes": {s: int(len(v)) for s, v in gi.items()}}
+                           "sizes": {s: len(v) for s, v in gi.items()}}
 (ROOT / "reports/models").mkdir(parents=True, exist_ok=True)
 (ROOT / "reports/models/image_metrics.json").write_text(json.dumps(report, indent=1))
 torch.save(m1.state_dict(), ROOT / "models/tile_cnn_given_split.pt")
